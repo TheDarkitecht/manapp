@@ -148,7 +148,48 @@ const { generateRecommendations, generateBlockCoachHint, suggestNextBlock } = re
 const app    = express();
 const PORT   = process.env.PORT || 3000;
 const stripe = Stripe(process.env['STRIPE_SECRET_KEY'] || '');
-const resend = process.env['RESEND_API_KEY'] ? new Resend(process.env['RESEND_API_KEY']) : null;
+// Mejlleverantör: MAIL_PROVIDER=brevo|resend. Tom = brevo om BREVO_API_KEY finns, annars resend.
+// Brevo-klienten har samma form som Resend-SDK:ns emails.send() och svarar { data, error },
+// så alla anrop nedan fungerar oförändrade. Växla tillbaka med MAIL_PROVIDER=resend.
+function brevoClient(apiKey) {
+  const parse = (raw) => {
+    const m = /^\s*(.*?)\s*<([^>]+)>\s*$/.exec(String(raw || ''));
+    return m ? { name: m[1] || undefined, email: m[2].trim() } : { email: String(raw || '').trim() };
+  };
+  const list = (v) => (Array.isArray(v) ? v : [v]).filter(Boolean).map((e) => parse(e));
+  return {
+    emails: {
+      async send(opts) {
+        const replyTo = opts.replyTo || opts.reply_to;
+        const body = {
+          sender: parse(opts.from),
+          to: list(opts.to),
+          subject: opts.subject,
+          ...(opts.html ? { htmlContent: opts.html } : {}),
+          ...(opts.text ? { textContent: opts.text } : {}),
+          ...(replyTo ? { replyTo: parse(Array.isArray(replyTo) ? replyTo[0] : replyTo) } : {}),
+          ...(opts.headers ? { headers: opts.headers } : {}),
+        };
+        try {
+          const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+            method: 'POST',
+            headers: { 'api-key': apiKey, 'content-type': 'application/json', accept: 'application/json' },
+            body: JSON.stringify(body),
+          });
+          const json = await res.json().catch(() => ({}));
+          if (!res.ok) return { data: null, error: { statusCode: res.status, message: json.message || `Brevo ${res.status}` } };
+          return { data: { id: json.messageId }, error: null };
+        } catch (err) {
+          return { data: null, error: { statusCode: 0, message: err.message } };
+        }
+      },
+    },
+  };
+}
+const MAIL_PROVIDER = (process.env['MAIL_PROVIDER'] || (process.env['BREVO_API_KEY'] ? 'brevo' : 'resend')).toLowerCase();
+const resend = MAIL_PROVIDER === 'brevo'
+  ? (process.env['BREVO_API_KEY'] ? brevoClient(process.env['BREVO_API_KEY']) : null)
+  : (process.env['RESEND_API_KEY'] ? new Resend(process.env['RESEND_API_KEY']) : null);
 // RESEND_FROM = avsändar-display + adress för utgående transactional mejl.
 //
 // VIKTIGT (efter april 2026 email-routing-omflyttning):
