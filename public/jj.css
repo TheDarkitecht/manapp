@@ -19,7 +19,7 @@
   --papper-2: #ebe5d9;
   --blak: #15203a;
   --blak-2: #3a4560;
-  --blak-3: #6b7287;
+  --blak-3: #5a6176;
   --linje: #d6cfc1;
   --penna: #d23c27;
   --penna-mork: #b13020;
@@ -79,9 +79,8 @@ body.jj {
 .jj-h1 { font-size: clamp(44px, 7.2vw, 96px); line-height: .98; letter-spacing: -.035em; font-weight: 850; margin: 0 0 32px; }
 .jj-mark { position: relative; white-space: nowrap; }
 .jj-mark svg { position: absolute; left: -2%; width: 104%; bottom: -.2em; height: .32em; overflow: visible; pointer-events: none; }
-.jj-mark svg { clip-path: inset(0 100% 0 0); animation: jj-draw .9s .45s cubic-bezier(.6,.1,.3,1) forwards; }
 .jj-mark path { fill: none; stroke: var(--penna); stroke-width: 6px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
-@keyframes jj-draw { to { clip-path: inset(0 -4% 0 0); } }
+@keyframes jj-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -4% 0 0); } }
 .jj-lead { font-size: clamp(19px, 1.6vw, 22px); line-height: 1.55; color: var(--blak-2); max-width: 36em; margin: 0 0 36px; }
 .jj-ctas { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
 .jj-textlink { font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--penna); padding-bottom: 3px; }
@@ -89,7 +88,7 @@ body.jj {
 
 .jj-portrait { position: relative; margin: 0; }
 .jj-portrait img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 20%; filter: saturate(.92) contrast(1.02); }
-.jj-portrait figcaption { position: absolute; left: -36px; bottom: 34px; background: var(--papper); padding: 12px 16px 12px 14px; font-weight: 700; font-size: 15px; line-height: 1.3; max-width: 230px; box-shadow: 6px 6px 0 var(--blak); border: 2px solid var(--blak); }
+.jj-portrait figcaption { position: absolute; left: -36px; bottom: 34px; background: var(--papper); padding: 12px 16px 12px 14px; font-weight: 700; font-size: 15px; line-height: 1.3; max-width: 230px; border-left: 4px solid var(--penna); }
 .jj-portrait figcaption small { display: block; font-weight: 500; color: var(--blak-3); font-size: 13px; margin-top: 2px; }
 
 .jj-facts { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid var(--blak); margin-top: clamp(48px, 6vw, 80px); }
@@ -102,7 +101,7 @@ body.jj {
 /* ── Sektioner ───────────────────────────────────── */
 .jj-sec { padding: clamp(72px, 9vw, 128px) 0; }
 .jj-sec-head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: clamp(40px, 5vw, 64px); }
-.jj-eyebrow { font-weight: 800; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--penna); margin: 0 0 16px; }
+.jj-eyebrow { font-weight: 800; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--penna-mork); margin: 0 0 16px; }
 .jj-h2 { font-size: clamp(36px, 4.8vw, 64px); line-height: 1.02; letter-spacing: -.03em; font-weight: 850; margin: 0; }
 .jj-sec-head p { margin: 0; color: var(--blak-2); font-size: 19px; max-width: 30em; }
 
@@ -187,7 +186,6 @@ body.jj {
 .jj-foot { background: var(--blak); color: #aab0bf; padding: 64px 0 40px; font-size: 15px; }
 .jj-foot-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 32px; }
 .jj-foot img { height: 52px; width: auto; margin-bottom: 18px; }
-.jj-foot h4 { color: var(--vit); font-size: 14px; letter-spacing: .1em; text-transform: uppercase; margin: 6px 0 14px; }
 .jj-foot ul { list-style: none; padding: 0; margin: 0; }
 .jj-foot li { margin: 0 0 9px; }
 .jj-foot a { text-decoration: none; color: #d3d7e0; }
@@ -198,24 +196,46 @@ body.jj {
 .jj-toast { position: fixed; top: 90px; left: 50%; transform: translateX(-50%); background: var(--blak); color: var(--vit); padding: 14px 18px; z-index: 60; display: none; gap: 14px; align-items: center; font-weight: 600; }
 .jj-toast button { background: none; border: 0; color: var(--vit); font-size: 18px; cursor: pointer; }
 .jj-ref { background: var(--blak); color: var(--vit); text-align: center; padding: 10px 16px; font-weight: 600; font-size: 15px; }
-.jj-cookie { position: fixed; left: 16px; right: 16px; bottom: 16px; max-width: 560px; background: var(--vit); border: 2px solid var(--blak); box-shadow: 6px 6px 0 var(--blak); padding: 18px 20px; z-index: 70; font-size: 15px; display: none; }
-.jj-cookie.is-visible { display: block; }
-.jj-cookie p { margin: 0 0 14px; }
-.jj-cookie-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* Hero-rad, pris med pennring, bokning */
+.jj-hero-for { margin: 18px 0 0; font-size: 15px; color: var(--blak-3); }
+.jj-price { font-size: 19px; color: #cfd3dd !important; margin: 26px 0 10px !important; }
+.jj-ring { position: relative; display: inline-block; font-weight: 850; font-size: 30px; letter-spacing: -.02em; color: var(--vit); padding: 0 6px; margin-right: 6px; }
+.jj-ring svg { position: absolute; left: -12%; top: -32%; width: 124%; height: 164%; overflow: visible; pointer-events: none; }
+.jj-ring path, .jj-mark path { fill: none; stroke-width: 6px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.jj-ring path { stroke: #ff6a52; stroke-width: 3.5px; }
+.jj-boka { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(32px, 5vw, 72px); margin-top: clamp(56px, 7vw, 96px); padding-top: clamp(40px, 5vw, 56px); border-top: 1px solid rgba(255,255,255,.18); }
+.jj-boka h3 { color: var(--vit); font-size: clamp(30px, 3vw, 40px); letter-spacing: -.03em; font-weight: 850; margin: 0 0 14px; line-height: 1.05; }
+.jj-boka-text p { color: #cfd3dd; font-size: 18px; margin: 0 0 18px; }
+.jj-why { border-left: 4px solid #ff6a52; padding-left: 16px; color: var(--vit) !important; }
+.jj-bokform { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; align-items: end; }
+.jj-bokform .jj-msg { grid-column: 1 / -1; }
+.jj-field span { display: block; font-weight: 700; font-size: 15px; color: var(--vit); margin-bottom: 7px; }
+.jj-field small { font-weight: 500; color: #9aa1b2; }
+.jj-field input, .jj-field select { width: 100%; font: inherit; font-size: 17px; padding: 13px 14px; border: 2px solid rgba(255,255,255,.35); background: rgba(255,255,255,.06); color: var(--vit); border-radius: 0; }
+.jj-field select option { color: var(--blak); }
+.jj-field input:focus, .jj-field select:focus { outline: none; border-color: #ff6a52; background: rgba(255,255,255,.1); }
+.jj-bokform .jj-btn { justify-content: center; }
+.jj-formnote { grid-column: 1 / -1; margin: 0; font-size: 14px; color: #9aa1b2; }
+.jj-formnote a { color: #d3d7e0; }
+.jj-nav-cta-mob { display: none !important; }
+.jj-foot-h { color: var(--vit); font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin: 6px 0 14px; }
 
 /* Inflyttning vid scroll */
 @media (prefers-reduced-motion: no-preference) {
-  .jj-reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
-  .jj-reveal.is-in { opacity: 1; transform: none; }
+  .jj-mark svg, .jj-ring svg { animation: jj-draw .9s .45s cubic-bezier(.6,.1,.3,1) backwards; }
+  .jj-ring svg { animation-delay: .2s; }
+  .js .jj-reveal { opacity: 0; transform: translateY(10px); transition: opacity .35s ease, transform .35s ease; }
+  .js .jj-reveal.is-in { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .jj-mark svg { animation: none; clip-path: none; }
 }
 
 /* ── Responsivt ──────────────────────────────────── */
 @media (max-width: 1020px) {
   .jj-links { display: none; }
   .jj-burger { display: block; }
+  .jj-nav-cta-mob { display: inline-flex !important; margin-left: auto; margin-right: 4px; }
   .jj-mobmenu.is-open { display: block; border-top: 1px solid var(--linje); padding: 8px var(--gutter) 24px; background: var(--papper); }
   .jj-mobmenu a { display: block; padding: 14px 0; font-weight: 700; font-size: 20px; text-decoration: none; border-bottom: 1px solid var(--linje); }
   .jj-mobmenu .jj-btn { margin-top: 18px; display: inline-flex; border-bottom: 2px solid var(--blak); font-size: 16px; }
@@ -224,7 +244,7 @@ body.jj {
 }
 @media (max-width: 820px) {
   body.jj { font-size: 17px; }
-  .jj-hero-grid, .jj-sec-head, .jj-biz, .jj-about, .jj-news-grid { grid-template-columns: 1fr; }
+  .jj-hero-grid, .jj-sec-head, .jj-biz, .jj-about, .jj-news-grid, .jj-boka { grid-template-columns: 1fr; }
   .jj-portrait { max-width: 420px; }
   .jj-portrait figcaption { left: 12px; bottom: 16px; }
   .jj-facts { grid-template-columns: repeat(2, 1fr); }
@@ -245,4 +265,5 @@ body.jj {
   .jj-form input[type=email] { border-right: 2px solid var(--blak); border-bottom: 0; }
   .jj-input-row .jj-btn { justify-content: center; }
   .jj-foot-grid { grid-template-columns: 1fr; }
+  .jj-bokform { grid-template-columns: 1fr; }
 }

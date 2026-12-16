@@ -1268,7 +1268,27 @@ app.get('/', (req, res) => {
     referrerName,
     csrfToken: generateCsrfToken(req),
     nyhetsbrev: ['ok', 'email', 'consent'].includes(req.query.nyhetsbrev) ? req.query.nyhetsbrev : null,
+    genomgang:  ['ok', 'fel'].includes(req.query.genomgang) ? req.query.genomgang : null,
   });
+});
+
+// ── Bokning av genomgång (startsidan) ─────────────────────────────────────────
+// Sparar e-posten i leads (källa "genomgang") och mejlar Joakim alla fält.
+app.post('/genomgang', guideLimiter, verifyCsrf, (req, res) => {
+  const f = k => String(req.body[k] || '').trim();
+  if (f('website')) return res.redirect('/?genomgang=ok#boka');
+  const namn = f('namn').slice(0, 100), foretag = f('foretag').slice(0, 120);
+  const email = f('email').toLowerCase().slice(0, 200), telefon = f('telefon').slice(0, 40), saljare = f('saljare').slice(0, 30);
+  if (!namn || !foretag || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.redirect('/?genomgang=fel#boka');
+  try { saveLead(email, 'genomgang', true, req.ip); }
+  catch (e) { console.error('genomgang saveLead error:', e.message); }
+  const esc = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  notifyOwner('Ny förfrågan: genomgång AI i säljorganisationen',
+    `<p><strong>${esc(namn)}</strong>, ${esc(foretag)}</p>
+     <p>E-post: ${esc(email)}<br>Telefon: ${esc(telefon) || 'ej angivet'}<br>Antal säljare: ${esc(saljare) || 'ej angivet'}</p>
+     <p>Svara inom en arbetsdag, det är utlovat på sajten.</p>`
+  ).catch(err => console.error('genomgang notify error:', err.message));
+  res.redirect('/?genomgang=ok#boka');
 });
 
 // ── Nyhetsbrev (startsidan) ───────────────────────────────────────────────────
