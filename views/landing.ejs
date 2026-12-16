@@ -3,44 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Joakim Jaksen — Säljutbildning som faktiskt fungerar</title>
-  <meta name="description" content="<%= blocks.length %> block med teori, video, AI-coach och prov. Byggt av en entreprenör med 22+ år i sälj — bolag som sålt för 200+ MSEK och 1000+ tränade säljare." />
+  <title>Joakim Jaksen | Sälj. Entreprenörskap. AI.</title>
+  <meta name="description" content="Joakim Jaksen har drivit säljbolag i över 20 år och bygger egna AI-system i sina bolag. Workshops om AI i säljorganisationen, säljutbildning med AI-coach och nyhetsbrev om sälj, entreprenörskap och AI." />
 
-  <!-- Open Graph / Facebook -->
   <meta property="og:type"        content="website" />
   <meta property="og:url"         content="https://joakimjaksen.se/" />
-  <meta property="og:title"       content="Joakim Jaksen — Säljutbildning som faktiskt fungerar" />
-  <meta property="og:description" content="<%= blocks.length %> block med teori, video, AI-coach och prov. 22+ år i sälj. Bolag som sålt för 200+ MSEK. 1000+ tränade säljare." />
+  <meta property="og:title"       content="Joakim Jaksen | Sälj. Entreprenörskap. AI." />
+  <meta property="og:description" content="AI är bara värt något när det säljer. Praktisk AI för säljorganisationer och entreprenörer, från en som driver bolagen själv." />
   <meta property="og:image"       content="https://joakimjaksen.se/og-image.png" />
-
-  <!-- Twitter / X -->
   <meta name="twitter:card"        content="summary_large_image" />
-  <meta name="twitter:title"       content="Joakim Jaksen — Säljutbildning som faktiskt fungerar" />
-  <meta name="twitter:description" content="<%= blocks.length %> block med teori, video, AI-coach och prov. 22+ år i sälj. Bolag som sålt för 200+ MSEK. 1000+ tränade säljare." />
+  <meta name="twitter:title"       content="Joakim Jaksen | Sälj. Entreprenörskap. AI." />
+  <meta name="twitter:description" content="AI är bara värt något när det säljer. Praktisk AI för säljorganisationer och entreprenörer." />
   <meta name="twitter:image"       content="https://joakimjaksen.se/og-image.png" />
 
-  <!-- Canonical -->
   <link rel="canonical" href="https://joakimjaksen.se/" />
   <!-- Lanken rel=me tillbaka till Mastodon-kontot. Mastodon hamtar den har sidan och
        satter gron bock pa falten Webbplats i profilen nar lanken gar at bada hall.
        Tas den bort forsvinner verifieringen vid Mastodons nasta kontroll. -->
   <link rel="me" href="https://mastodon.social/@joakimjaksen" />
 
-  <!-- Structured data — Person -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Joakim Jaksen",
     "url": "https://joakimjaksen.se",
-    "image": "https://joakimjaksen.se/joakim-jaksen.jpg",
-    "jobTitle": "Säljcoach & Säljutbildare",
-    "description": "22+ år i säljbranschen. Entreprenör — bolag som sålt för 200+ MSEK. 1000+ tränade säljare.",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "Brilliant Values Global AB"
-    },
-    "knowsAbout": ["B2B-försäljning", "Telefonförsäljning", "Säljcoachning", "Säljprocesser"],
+    "image": "https://joakimjaksen.se/joakim-jaksen-saljexpert.jpg",
+    "jobTitle": "Entreprenör, säljutbildare och föreläsare om AI i sälj",
+    "description": "Över 20 år i sälj. Grundade Brilliant Values 2013. Bygger egna AI-system i sina bolag och utbildar säljorganisationer i praktisk AI.",
+    "worksFor": { "@type": "Organization", "name": "Brilliant Values Global AB" },
+    "knowsAbout": ["Försäljning", "Telefonförsäljning", "Säljcoachning", "Entreprenörskap", "AI i sälj", "Generativ AI"],
     "sameAs": [
       "https://www.linkedin.com/in/joakimjaksen/",
       "https://www.instagram.com/joakimjaksen",
@@ -53,755 +45,348 @@
   }
   </script>
 
-  <!-- Structured data — Course (the platform) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Course",
-    "name": "Joakim Jaksens Säljutbildning",
-    "description": "<%= blocks.length %> block med teori, video, AI-coach och prov som täcker hela säljprocessen — från första intrycket till mental styrka, AI-verktyg och rekommenderad läsning.",
-    "provider": {
-      "@type": "Person",
-      "name": "Joakim Jaksen",
-      "url": "https://joakimjaksen.se"
-    },
-    "url": "https://joakimjaksen.se/",
-    "educationalLevel": "Intermediate",
-    "inLanguage": "sv",
-    "offers": [
-      {
-        "@type": "Offer",
-        "name": "Gratis — Block 1 & 2",
-        "price": "0",
-        "priceCurrency": "SEK",
-        "availability": "https://schema.org/InStock"
-      },
-      {
-        "@type": "Offer",
-        "name": "Premium — Alla <%= blocks.length %> block",
-        "price": "<%= earlyBird && earlyBird.active ? earlyBird.earlyPrice : 199 %>",
-        "priceCurrency": "SEK",
-        "billingDuration": "P1M",
-        "availability": "https://schema.org/InStock"<% if (earlyBird && earlyBird.active) { %>,
-        "priceValidUntil": "<%= earlyBird.endDateISO %>"<% } %>
-      },
-      {
-        "@type": "Offer",
-        "name": "Pro — AI-samtalsanalys",
-        "price": "<%= earlyBird && earlyBird.active ? earlyBird.earlyProPrice : 599 %>",
-        "priceCurrency": "SEK",
-        "billingDuration": "P1M",
-        "availability": "https://schema.org/InStock"<% if (earlyBird && earlyBird.active) { %>,
-        "priceValidUntil": "<%= earlyBird.endDateISO %>"<% } %>
-      }
-    ]
-  }
-  </script>
-
-  <!-- Structured data — FAQ (rich results i Google) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Vad kostar Joakim Jaksens säljutbildning?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Gratis (block 1 & 2), Premium <%= earlyBird && earlyBird.active ? earlyBird.earlyPrice : 199 %> kr/månad för alla <%= blocks.length %> block, Pro <%= earlyBird && earlyBird.active ? earlyBird.earlyProPrice : 599 %> kr/månad med AI-samtalsanalys<%= earlyBird && earlyBird.active ? ' (early-bird-priser låsta för alltid utan bindning, t.o.m. ' + earlyBird.endDateHuman + ')' : '' %>, eller skräddarsytt för företag och team."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Vem står bakom utbildningen?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Joakim Jaksen — 22+ år i säljbranschen, 200+ MSEK i säljresultat, 1000+ tränade säljare. Ägare av bolaget som vann Årets Säljbolag."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Hur fungerar AI-samtalsanalysen (Pro)?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Ladda upp inspelning av ett säljsamtal. AI transkriberar och ger konkret feedback på öppning, behovsanalys, invändningshantering och avslut — baserat på samma metoder som i kursblocken."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Kan jag säga upp när som helst?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Ja. Månadsprenumeration utan bindningstid. Säg upp direkt i appen, fortsätt använda fram till periodens slut."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Passar utbildningen B2B eller B2C?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Bägge. Innehållet bygger på principer som fungerar oavsett bransch — telekom, media, tjänstesektorn, elsektorn, SaaS, mötesbokning B2B, finanssektor, säkerhet, event- och torgförsäljning."
-        }
-      }
-    ]
-  }
-  </script>
-
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="/style.css?v=<%= assetVersion %>" />
+  <link rel="preload" href="/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/jj.css?v=<%= assetVersion %>" />
 </head>
-<body class="landing-page">
+<body class="jj">
 
-  <a href="#main-content" class="skip-to-main">Hoppa till innehåll</a>
+  <a href="#innehall" class="jj-skip">Hoppa till innehåll</a>
 
-  <!-- ══ Account deleted toast ══════════════════════════════════════════ -->
-  <div class="deleted-toast" id="deletedToast" style="display:none;">
-    Ditt konto har raderats. Hoppas vi ses igen!
-    <button onclick="document.getElementById('deletedToast').style.display='none'" aria-label="Stäng">✕</button>
+  <div class="jj-toast" id="jjToast" role="status">
+    Ditt konto har raderats. Hoppas vi ses igen.
+    <button type="button" onclick="this.parentElement.style.display='none'" aria-label="Stäng">✕</button>
   </div>
 
-  <!-- ══ EARLY-BIRD BANNER (visas bara när EARLY_BIRD_END_DATE är aktiv) ══ -->
-  <% if (earlyBird && earlyBird.active) { %>
-    <a href="#pris" class="lp-early-bird-banner" aria-label="Gå till early-bird-erbjudandet">
-      <span class="lp-eb-emoji">🔥</span>
-      <span class="lp-eb-text">
-        <strong>Early bird:</strong> Premium <%= earlyBird.earlyPrice %> kr <span class="lp-eb-strike">(<%= earlyBird.originalPrice %> kr)</span> · Pro <%= earlyBird.earlyProPrice %> kr <span class="lp-eb-strike">(<%= earlyBird.originalProPrice %> kr)</span> · <strong>priset låst för alltid</strong> · ingen bindning · slut <strong><%= earlyBird.endDateHuman %></strong> · <strong><%= earlyBird.daysLeft %> dagar kvar</strong>
-      </span>
-      <span class="lp-eb-arrow" aria-hidden="true">→</span>
-    </a>
+  <% if (typeof referrerName !== 'undefined' && referrerName) { %>
+    <div class="jj-ref">Du är inbjuden av <strong><%= referrerName %></strong>. Säljutbildningens två första block är gratis.</div>
   <% } %>
 
-  <!-- ══ NAV ══════════════════════════════════════════════════════════════ -->
-  <nav class="lp-nav" id="lpNav">
-    <div class="lp-nav-inner">
-      <a href="/" class="lp-logo" aria-label="Joakim Jaksen — startsida"><img src="/logo-signature-white.png" alt="Joakim Jaksen" /></a>
-      <div class="lp-nav-links">
-        <a href="#om" class="lp-nav-link">Om</a>
-        <a href="#akademin" class="lp-nav-link">Akademin</a>
-        <a href="#pris" class="lp-nav-link">Pris</a>
-        <a href="#faq" class="lp-nav-link">FAQ</a>
-        <a href="/login" class="lp-nav-login">Logga in</a>
-        <a href="/register" class="lp-nav-cta">Börja gratis →</a>
-      </div>
-      <button class="lp-hamburger" id="lpHamburger" onclick="toggleMenu()" aria-label="Öppna meny" aria-expanded="false" aria-controls="lpMobileMenu">☰</button>
+  <header class="jj-nav" id="jjNav">
+    <div class="jj-wrap jj-nav-in">
+      <a href="/" class="jj-logo" aria-label="Joakim Jaksen, startsida">
+        <img src="/logo-signature-ink.png" alt="Joakim Jaksen" width="101" height="46" />
+      </a>
+      <nav class="jj-links" aria-label="Huvudmeny">
+        <a href="#ben">Sälj, AI, Entreprenörskap</a>
+        <a href="#foretag">För företag</a>
+        <a href="#om">Om Joakim</a>
+        <a href="#nyhetsbrev">Nyhetsbrev</a>
+        <a href="/login" class="jj-login">Logga in</a>
+        <a href="/foretag" class="jj-btn jj-btn-sm">Boka genomgång <span class="jj-arrow" aria-hidden="true">→</span></a>
+      </nav>
+      <button class="jj-burger" id="jjBurger" type="button" aria-label="Öppna meny" aria-expanded="false" aria-controls="jjMobmenu">
+        <span></span><span></span><span></span>
+      </button>
     </div>
-    <div class="lp-mobile-menu" id="lpMobileMenu">
-      <a href="#om" onclick="toggleMenu()">Om</a>
-      <a href="#akademin" onclick="toggleMenu()">Akademin</a>
-      <a href="#pris" onclick="toggleMenu()">Pris</a>
-      <a href="#faq" onclick="toggleMenu()">FAQ</a>
+    <div class="jj-mobmenu" id="jjMobmenu">
+      <a href="#ben">Sälj, AI, Entreprenörskap</a>
+      <a href="#foretag">För företag</a>
+      <a href="#om">Om Joakim</a>
+      <a href="#nyhetsbrev">Nyhetsbrev</a>
       <a href="/login">Logga in</a>
-      <a href="/register" class="lp-mobile-cta">Börja gratis →</a>
+      <a href="/foretag" class="jj-btn">Boka genomgång <span class="jj-arrow" aria-hidden="true">→</span></a>
     </div>
-  </nav>
+  </header>
 
-  <main id="main-content">
+  <main id="innehall">
 
-  <!-- ══ HERO ══════════════════════════════════════════════════════════════ -->
-  <section class="lp-hero">
-    <div class="lp-hero-glow lp-hero-glow-1"></div>
-    <div class="lp-hero-glow lp-hero-glow-2"></div>
-    <div class="lp-hero-inner">
-      <% if (typeof referrerName !== 'undefined' && referrerName) { %>
-        <div style="display:inline-block;padding:0.55rem 1.1rem;background:linear-gradient(135deg, rgba(251,191,36,0.15), rgba(245,158,11,0.08));border:1px solid rgba(251,191,36,0.35);border-radius:999px;color:#fde68a;font-size:0.9rem;font-weight:600;margin-bottom:1.25rem;">
-          🎁 Du är inbjuden av <strong style="color:#fbbf24;"><%= referrerName %></strong>
-        </div>
-      <% } %>
-      <div class="lp-hero-tag">⭐ Säljutbildning för den seriöse säljaren</div>
-      <h1 class="lp-hero-h1">
-        Bli säljaren<br>du alltid<br><span class="lp-hero-accent">kunnat vara.</span>
-      </h1>
-      <p class="lp-hero-sub">
-        Säljteknik, mindset och struktur — samlat i <%= blocks.length %> block med teori, video och prov.<br>
-        Byggt av en säljare som faktiskt gjort jobbet.
-      </p>
-      <div class="lp-hero-ctas">
-        <a href="/register" class="lp-btn-primary">Börja gratis — inget betalkort →</a>
-        <a href="#om" class="lp-btn-ghost">Vem är Joakim? ↓</a>
-      </div>
-      <div class="lp-hero-microtrust">
-        <span>✓ Gratis att börja</span>
-        <span>✓ Klar på 30 sek</span>
-        <span>✓ Avsluta när som helst</span>
-      </div>
-      <div class="lp-stats">
-        <div class="lp-stat">
-          <span class="lp-stat-num">200+</span>
-          <span class="lp-stat-label">MSEK i säljresultat</span>
-        </div>
-        <div class="lp-stat-divider"></div>
-        <div class="lp-stat">
-          <span class="lp-stat-num">22+</span>
-          <span class="lp-stat-label">År i branschen</span>
-        </div>
-        <div class="lp-stat-divider"></div>
-        <div class="lp-stat">
-          <span class="lp-stat-num">1000+</span>
-          <span class="lp-stat-label">Tränade säljare</span>
-        </div>
-      </div>
-      <div class="lp-hero-trust">
-        Brilliant Values — Årets Säljbolag · Uppdrag åt storföretag inom telekom, media, energi & finanssektorn · Tränat prisbelönta säljare
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ OM JOAKIM ══════════════════════════════════════════════════════════ -->
-  <section id="om" class="lp-about">
-    <div class="lp-section-inner">
-      <div class="lp-about-grid">
-
-        <div class="lp-about-text">
-          <div class="lp-about-byline">
-            <img src="/joakim-jaksen.jpg"
-                 alt="Joakim Jaksen — säljcoach och grundare, 22+ år i säljbranschen"
-                 width="72" height="72"
-                 loading="lazy" decoding="async"
-                 class="lp-about-portrait" />
-            <div class="lp-section-tag" style="margin:0;">OM JOAKIM</div>
+    <!-- ══ HERO ══════════════════════════════════════════════════════ -->
+    <section class="jj-hero">
+      <div class="jj-wrap">
+        <div class="jj-hero-grid">
+          <div>
+            <p class="jj-kicker"><b>Sälj.</b><b>Entreprenörskap.</b><b><i>AI.</i></b></p>
+            <h1 class="jj-h1">AI är bara värt något när det <span class="jj-mark">säljer.<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20 C 60 9, 140 7, 296 13 M 22 26 C 110 18, 200 17, 270 21"/></svg></span></h1>
+            <p class="jj-lead">Jag har drivit säljbolag i över 20 år och bygger i dag egna AI-system i mina bolag. Här visar jag hur ett vanligt svenskt företag använder AI för att sälja mer och bygga snabbare. Med riktiga exempel, inklusive det som inte fungerade.</p>
+            <div class="jj-ctas">
+              <a href="/foretag" class="jj-btn">Boka en genomgång för ditt företag <span class="jj-arrow" aria-hidden="true">→</span></a>
+              <a href="/register" class="jj-textlink">Börja säljutbildningen gratis <span class="jj-arrow" aria-hidden="true">→</span></a>
+            </div>
           </div>
-          <h2 class="lp-section-h2">Insikter från verkligheten.<br>Inte från teorin.</h2>
-          <p>Jag är Joakim Jaksen. Jag har arbetat med sälj i över 22 år — som säljare, teamledare och säljchef. Under den tiden har jag byggt och lett organisationer som omsatt mer än 200 miljoner kronor och tränat över 1000 säljare.</p>
-          <p>Som uppdragstagare har jag jobbat med säljorganisationer inom <strong>telekom, media, energi, finanssektorn, SaaS och säkerhetstjänster</strong> — både B2B och B2C. Särskild erfarenhet av <strong>prenumerations- och abonnemangsförsäljning, mötesbokning, telefonförsäljning samt event- och torgförsäljning</strong>. Mitt bolag <strong>Brilliant Values</strong> utmärktes som <strong>Årets Säljbolag</strong> — det mest prestigefyllda priset bland hundratals säljpartners hos en av Sveriges största telekomaktörer. Flera av mina tidigare deltagare har själva vunnit branschutmärkelser och blivit prisbelönta säljare och ledare.</p>
-          <p>Det jag lär ut är inte från böcker. Det är från tusentals samtal, hundratals möten och år av att förstå vad som faktiskt skiljer en toppsäljare från en medelmåttig.</p>
-          <p>Det här är den utbildning jag önskar att jag haft när jag började.</p>
-          <a href="/register" class="lp-btn-primary lp-btn-medium">Börja idag — Block 1 & 2 är gratis →</a>
+          <figure class="jj-portrait">
+            <img src="/joakim-jaksen-saljexpert.jpg" alt="Joakim Jaksen framför en tegelvägg i Uppsala" width="1000" height="1334" fetchpriority="high" />
+            <figcaption>Joakim Jaksen<small>Grundare av Brilliant Values, Uppsala</small></figcaption>
+          </figure>
         </div>
 
-        <div class="lp-about-video">
-          <div class="lp-video-wrap">
-            <video controls preload="metadata" playsinline
-                   poster="/videos/joakim-jaksen-intro-poster.jpg"
-                   aria-label="Joakim Jaksen — introduktion till säljakademin">
+        <div class="jj-facts">
+          <div class="jj-fact"><strong>22+</strong><span>år i sälj, som säljare, säljchef och ägare</span></div>
+          <div class="jj-fact"><strong>2013</strong><span>grundade jag Brilliant Values, som jag driver än i dag</span></div>
+          <div class="jj-fact"><strong>1 000+</strong><span>säljare har jag tränat</span></div>
+          <div class="jj-fact"><strong>200+</strong><span>miljoner kronor i säljresultat i bolag jag byggt och lett</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ TRE BEN ═══════════════════════════════════════════════════ -->
+    <section class="jj-sec" id="ben">
+      <div class="jj-wrap">
+        <div class="jj-sec-head jj-reveal">
+          <div>
+            <p class="jj-eyebrow">Tre ben, ett mål</p>
+            <h2 class="jj-h2">Allt handlar om affären.</h2>
+          </div>
+          <p>AI är kroken, sälj är grunden och entreprenörskap är det som får det att hålla. Jag visar alltid AI i en riktig affärssituation, aldrig som ett verktyg i sig.</p>
+        </div>
+
+        <div class="jj-legs">
+          <article class="jj-leg jj-reveal">
+            <span class="jj-leg-num">01</span>
+            <h3>Sälj</h3>
+            <span class="jj-status jj-status-live">Öppen nu</span>
+            <p class="jj-leg-claim">Säljutbildningen jag önskar att jag hade haft från början.</p>
+            <p>Från första intrycket till avslut och mental styrka, byggd på tusentals riktiga samtal.</p>
+            <ul>
+              <li><%= blocks.length %> block med teori, video och prov</li>
+              <li>Rollspel mot en AI-kund som bedömer dig</li>
+              <li>Två första blocken gratis, inget betalkort</li>
+            </ul>
+            <div class="jj-leg-foot"><a href="/register" class="jj-btn jj-btn-ghost">Börja gratis <span class="jj-arrow" aria-hidden="true">→</span></a></div>
+          </article>
+
+          <article class="jj-leg jj-reveal">
+            <span class="jj-leg-num">02</span>
+            <h3>AI</h3>
+            <span class="jj-status jj-status-live">För företag nu</span>
+            <p class="jj-leg-claim">AI som gör nytta i en säljorganisation, inte i en demo.</p>
+            <p>Det jag själv använder i mina bolag: manus, rollspel, samtalsanalys och egna AI-system.</p>
+            <ul>
+              <li>Workshop: AI i säljorganisationen</li>
+              <li>Föreläsningar för ledningsgrupper och nätverk</li>
+              <li>Kurs för den som vill bygga själv, våren 2027</li>
+            </ul>
+            <div class="jj-leg-foot"><a href="#foretag" class="jj-btn jj-btn-ghost">Se workshopen <span class="jj-arrow" aria-hidden="true">→</span></a></div>
+          </article>
+
+          <article class="jj-leg jj-reveal">
+            <span class="jj-leg-num">03</span>
+            <h3>Entreprenörskap</h3>
+            <span class="jj-status jj-status-kommer">Kommer 2027</span>
+            <p class="jj-leg-claim">Att bygga bolag som håller, med anställda, kunder och lön att betala.</p>
+            <p>Lärdomar från att driva ett callcenter sedan 2013 och starta nya bolag med AI som medarbetare.</p>
+            <ul>
+              <li>Från idé till första intäkt</li>
+              <li>Rekrytera, leda och behålla säljare</li>
+              <li>Siffror och misstag, öppet redovisade</li>
+            </ul>
+            <div class="jj-leg-foot"><a href="#nyhetsbrev" class="jj-btn jj-btn-ghost">Anmäl intresse <span class="jj-arrow" aria-hidden="true">→</span></a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ FÖR FÖRETAG ═══════════════════════════════════════════════ -->
+    <section class="jj-sec jj-dark" id="foretag">
+      <div class="jj-wrap jj-biz">
+        <div class="jj-biz-text jj-reveal">
+          <p class="jj-eyebrow">För säljbolag, callcenter och säljande byråer</p>
+          <h2 class="jj-h2">Workshop: AI i säljorganisationen</h2>
+          <p>En halvdag med ledningen och säljarna. Ni arbetar med ert eget manus, era egna invändningar och era egna samtal. Efteråt vet ni var AI gör nytta i just er säljprocess.</p>
+          <ol>
+            <li>Ert säljmanus förbättras live med AI</li>
+            <li>Säljarna tränar mot en AI-kund på sina vanligaste invändningar</li>
+            <li>Ett inspelat samtal analyseras och bedöms</li>
+            <li>Regler för AI och kunddata, och en plan för de första 30 dagarna</li>
+          </ol>
+          <p class="jj-biz-meta"><span>4 timmar</span><span>Max 15 deltagare</span><span>På plats eller digitalt</span></p>
+          <p class="jj-biz-note">Börja med en genomgång på 90 minuter. Blir det en workshop dras genomgången av från priset.</p>
+          <a href="/foretag" class="jj-btn">Boka en genomgång <span class="jj-arrow" aria-hidden="true">→</span></a>
+        </div>
+        <figure class="jj-biz-photo jj-reveal">
+          <img src="/joakim-jaksen-workshop.jpg" alt="Joakim Jaksen går igenom kundens köpprocess på en whiteboard under en workshop" width="1200" height="900" loading="lazy" decoding="async" />
+          <figcaption>Kundens köpprocess på whiteboarden, från en workshop med ett säljteam.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ══ BOLAGEN ═══════════════════════════════════════════════════ -->
+    <section class="jj-sec" id="bolagen">
+      <div class="jj-wrap">
+        <div class="jj-sec-head jj-reveal">
+          <div>
+            <p class="jj-eyebrow">Bolagen jag driver</p>
+            <h2 class="jj-h2">Det jag lär ut testas först hos mig.</h2>
+          </div>
+          <p>Jag pratar inte om verktyg jag läst om. Allt jag visar används, eller har använts och lagts ner, i mina egna bolag.</p>
+        </div>
+        <div class="jj-cos">
+          <div class="jj-co jj-reveal">
+            <div class="jj-co-top"><h3>Brilliant Values</h3><span class="jj-co-fas">Sedan 2013</span></div>
+            <p>Callcenter och säljbolag i Uppsala. Utmärkt som Årets Säljbolag hos en av Sveriges största telekomaktörer. Här testas manus, coachning och AI på ett riktigt säljgolv.</p>
+          </div>
+          <div class="jj-co jj-reveal">
+            <div class="jj-co-top"><h3>Synlighetsverket</h3><span class="jj-co-fas">Byrå</span></div>
+            <p>Hjälper småföretag att synas på Google och i AI-sökningar. Ett levande exempel på hur en liten byrå levererar mer med AI i varje steg.</p>
+          </div>
+          <div class="jj-co jj-reveal">
+            <div class="jj-co-top"><h3>AI-säljcoachen</h3><span class="jj-co-fas">Egen produkt</span></div>
+            <p>Rollspel mot en AI-kund och samtalsanalys som bedömer säljsamtal per kriterium. Byggd av mig, utan utvecklarbakgrund, och en del av säljutbildningen här.</p>
+          </div>
+          <div class="jj-co jj-reveal">
+            <div class="jj-co-top"><h3>Egna AI-system</h3><span class="jj-co-fas">I drift och på test</span></div>
+            <p>AI-receptionist, verktyg för innehåll och försäljning, och tjänster som hanterar ärenden på flera språk. Jag berättar öppet vilka som fungerar och vilka som inte gör det.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ OM ════════════════════════════════════════════════════════ -->
+    <section class="jj-sec" id="om" style="padding-top:0">
+      <div class="jj-wrap jj-about">
+        <div class="jj-about-text jj-reveal">
+          <p class="jj-eyebrow">Om Joakim</p>
+          <h2 class="jj-h2">Säljare först. Byggare sedan.</h2>
+          <p>Jag började som säljare och har sedan dess varit teamledare, säljchef och ägare. Jag har arbetat med telekom, media, energi, finans, SaaS och säkerhet, både mot företag och privatpersoner.</p>
+          <p>De senaste åren har jag lärt mig bygga egna AI-system. Inte för att det är roligt med teknik, utan för att det är det snabbaste sättet jag har hittat att sälja mer med samma folk.</p>
+          <p class="jj-quote">Mindre teori. Mer verkstad.</p>
+          <p>Det jag delar kommer från tusentals samtal, ett bolag med anställda och lön att betala, och en hel del misstag på vägen.</p>
+        </div>
+        <div class="jj-reveal">
+          <div class="jj-video">
+            <video controls preload="metadata" playsinline poster="/videos/joakim-jaksen-intro-poster.jpg" aria-label="Joakim Jaksen presenterar sig">
               <source src="/videos/joakim-jaksen-intro.mp4" type="video/mp4" />
-              Din webbläsare stöder inte HTML5-video.
             </video>
           </div>
           <!-- Enda interna inlanken till /video. /video maste indexeras for att filmen
-               ska kunna indexeras alls, och en lank racker inte langt pa en ung doman.
-               Ta aldrig bort den har - gor den hellre tydligare. -->
-          <p style="text-align:center;margin:1rem 0 0;"><a href="/video" class="lp-btn-ghost lp-btn-medium">Se hela filmen på egen sida →</a></p>
+               ska kunna indexeras alls. Ta aldrig bort den har, gor den hellre tydligare. -->
+          <a href="/video" class="jj-textlink jj-video-link">Se filmen på egen sida <span class="jj-arrow" aria-hidden="true">→</span></a>
         </div>
-
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ══ AKADEMIN — BLOCK-PREVIEW ══════════════════════════════════════════ -->
-  <section id="akademin" class="lp-academy">
-    <div class="lp-section-inner">
-      <div class="lp-section-tag lp-tag-center">SÄLJUTBILDNINGEN</div>
-      <h2 class="lp-section-h2 lp-h2-center"><%= blocks.length %> block som täcker<br>hela säljprocessen</h2>
-      <p class="lp-section-sub">Från första intrycket till mental styrka. Teori, videogenomgång och prov i varje block.</p>
-
-      <figure class="lp-academy-preview">
-        <img src="/plattform-block-3.jpg"
-             alt="Joakim Jaksens säljutbildning online — exempel från Block 3 om tonfall och psykologisk påverkan: 9 strategiska tonfall, 10 påverkanstekniker (framing, anchoring, social proof, labeling, mirroring), Sokrates, Cicero, Voss, Cialdini"
-             width="1400" height="714"
-             loading="lazy" decoding="async" />
-        <figcaption>Exempel: så ser ett block ut. Tydligt mål, konkret teori, formuleringar du kan säga direkt.</figcaption>
-      </figure>
-
-      <div class="lp-blocks-preview">
-        <% blocks.forEach(function(block, i) { %>
-          <div class="lp-block-card" style="--lp-card-gradient: <%= block.gradient %>;">
-            <div class="lp-block-num"><%= i + 1 %></div>
-            <div class="lp-block-icon"><%= block.icon %></div>
-            <div class="lp-block-info">
-              <h4><%= block.title %></h4>
-              <p><%= block.subtitle %></p>
+    <!-- ══ NYHETSBREV ════════════════════════════════════════════════ -->
+    <section class="jj-sec jj-news" id="nyhetsbrev">
+      <div class="jj-wrap jj-news-grid">
+        <div class="jj-news-text jj-reveal">
+          <p class="jj-eyebrow">Nyhetsbrevet</p>
+          <h2 class="jj-h2">Ett mejl i veckan om det som faktiskt fungerar.</h2>
+          <p>Vad jag testar i mina bolag, vad det kostade och vad det gav. Välj vad du vill läsa om. Avregistrera dig när du vill.</p>
+        </div>
+        <form class="jj-form jj-reveal" method="POST" action="/nyhetsbrev" novalidate>
+          <% if (typeof nyhetsbrev !== 'undefined' && nyhetsbrev === 'ok') { %>
+            <p class="jj-msg jj-msg-ok" role="status">Tack. Du står nu på listan.</p>
+          <% } else if (typeof nyhetsbrev !== 'undefined' && nyhetsbrev === 'email') { %>
+            <p class="jj-msg jj-msg-err" role="alert">Kontrollera e-postadressen och försök igen.</p>
+          <% } else if (typeof nyhetsbrev !== 'undefined' && nyhetsbrev === 'consent') { %>
+            <p class="jj-msg jj-msg-err" role="alert">Kryssa i att du vill få nyhetsbrevet.</p>
+          <% } %>
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+          <div class="jj-hp" aria-hidden="true">
+            <label>Företag <input type="text" name="company" tabindex="-1" autocomplete="off" /></label>
+          </div>
+          <fieldset class="jj-checks">
+            <legend>Jag vill läsa om</legend>
+            <label class="jj-check"><input type="checkbox" name="amne" value="ai" checked /> <span>AI i företaget <small>verktyg, system, regler</small></span></label>
+            <label class="jj-check"><input type="checkbox" name="amne" value="salj" checked /> <span>Sälj <small>manus, coachning, ledarskap</small></span></label>
+            <label class="jj-check"><input type="checkbox" name="amne" value="entreprenorskap" checked /> <span>Entreprenörskap <small>bygga och driva bolag</small></span></label>
+          </fieldset>
+          <div>
+            <label class="jj-lbl" for="jjEmail">E-post</label>
+            <div class="jj-input-row">
+              <input type="email" id="jjEmail" name="email" required autocomplete="email" placeholder="namn@foretag.se" />
+              <button type="submit" class="jj-btn">Prenumerera <span class="jj-arrow" aria-hidden="true">→</span></button>
             </div>
-            <% if (i <= 1) { %>
-              <span class="lp-block-badge lp-badge-free">Gratis</span>
-            <% } else { %>
-              <span class="lp-block-badge lp-badge-premium">Premium</span>
-            <% } %>
           </div>
-        <% }); %>
+          <label class="jj-check jj-consent"><input type="checkbox" name="consent" value="1" required /> <span>Jag vill få nyhetsbrevet och har läst <a href="/integritetspolicy">integritetspolicyn</a>.</span></label>
+        </form>
       </div>
-
-      <div class="lp-academy-cta">
-        <a href="/register" class="lp-btn-primary">Börja med Block 1 & 2 gratis →</a>
-        <p class="lp-academy-cta-sub">Inget betalkort. Uppgradera när du vill.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ VARTANNAT BLOCK — VARFÖR DET FUNGERAR ════════════════════════════ -->
-  <section class="lp-why">
-    <div class="lp-section-inner">
-      <div class="lp-section-tag lp-tag-center">VAD SOM GÖR DET UNIKT</div>
-      <h2 class="lp-section-h2 lp-h2-center">Inte bara en kurs —<br>en komplett träningsanläggning</h2>
-      <p class="lp-section-sub">Läsning = 10% av inlärning. De andra 90% är övning, tillämpning och reflektion. Detta är plattformen som faktiskt går hela vägen.</p>
-
-      <div class="lp-why-grid">
-        <div class="lp-why-item">
-          <div class="lp-why-icon">📖</div>
-          <h3>Teori som håller</h3>
-          <p>1000–2000 ord premium-innehåll per block. Aristoteles retorik, Voss-förhandling, Cialdini-psykologi — klassikerna blandat med 2026 års verktyg.</p>
-        </div>
-        <div class="lp-why-item">
-          <div class="lp-why-icon">🎭</div>
-          <h3>AI-rollspel med Jocke</h3>
-          <p>Jocke spelar kunden. Du övar invändningar, förvirrad ton, förhandling — i tryggt läge. 40+ scenarier. Får feedback direkt på din teknik.</p>
-        </div>
-        <div class="lp-why-item">
-          <div class="lp-why-icon">🎯</div>
-          <h3>Veckans uppdrag</h3>
-          <p>Varje block har en fältmission: testa tekniken på 3 riktiga kunder denna vecka. Läsning → träning → verkligt resultat.</p>
-        </div>
-        <div class="lp-why-item">
-          <div class="lp-why-icon">🧠</div>
-          <h3>Pedagogisk 4-stegs-resa</h3>
-          <p>Läs → Öva → Gör → Reflektera. Kolbs lärcykel i varje block. Du vet alltid var du är, vart du ska, och vad som krävs för att bemästra.</p>
-        </div>
-        <div class="lp-why-item">
-          <div class="lp-why-icon">🏆</div>
-          <h3>Nivå-system för vuxna</h3>
-          <p>Rookie → Operator → Closer → Elite → Apex. Verklig handling belönas 10x mer än passiv läsning. Skill-radar visar dina styrkor och luckor.</p>
-        </div>
-        <div class="lp-why-item">
-          <div class="lp-why-icon">📓</div>
-          <h3>Loggboken — din säljdagbok</h3>
-          <p>Logga riktiga handlingar: samtal, möten, affärer. Systemet bygger en personlig profil på hur du presterar och vad du behöver jobba på.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ PRISSÄTTNING ══════════════════════════════════════════════════════ -->
-  <section id="pris" class="lp-pricing">
-    <div class="lp-section-inner">
-      <div class="lp-section-tag lp-tag-center">PRISSÄTTNING</div>
-      <h2 class="lp-section-h2 lp-h2-center">Välj din nivå</h2>
-
-      <div class="lp-pricing-grid">
-
-        <div class="lp-price-card">
-          <div class="lp-price-header">
-            <h3>Gratis</h3>
-            <div class="lp-price-amount">0 kr</div>
-            <p>Alltid</p>
-          </div>
-          <ul class="lp-price-features">
-            <li>✅ Block 1 — Inledning (vad sälj egentligen är)</li>
-            <li>✅ Block 2 — Fundamenten</li>
-            <li>✅ Teoriförhandsvisning alla block</li>
-            <li>✅ Säljordboken (100+ termer)</li>
-            <li class="lp-feat-locked">🔒 Övriga block låsta</li>
-            <li class="lp-feat-locked">🔒 AI-rollspel med Jocke</li>
-            <li class="lp-feat-locked">🔒 Loggbok & nivå-system</li>
-          </ul>
-          <a href="/register" class="lp-price-btn lp-price-btn-free">Börja gratis →</a>
-        </div>
-
-        <div class="lp-price-card lp-price-featured">
-          <% if (earlyBird && earlyBird.active) { %>
-            <div class="lp-price-popular" style="background:linear-gradient(135deg,#f59e0b,#dc2626);">🔥 Early bird</div>
-          <% } else { %>
-            <div class="lp-price-popular">⭐ Populärast</div>
-          <% } %>
-          <div class="lp-price-header">
-            <h3>Premium</h3>
-            <% if (earlyBird && earlyBird.active) { %>
-              <div style="color:#94a3b8;font-size:1.15rem;line-height:1;margin-bottom:0.4rem;">
-                <span style="text-decoration:line-through;"><%= earlyBird.originalPrice %> kr/mån</span>
-              </div>
-              <div class="lp-price-amount"><%= earlyBird.earlyPrice %> kr<span>/mån</span></div>
-              <p style="color:#fbbf24;font-weight:700;">🔒 Priset låst för alltid · ingen bindning · slut <%= earlyBird.endDateHuman %></p>
-            <% } else { %>
-              <div class="lp-price-amount"><%= earlyBird ? earlyBird.originalPrice : 199 %> kr<span>/mån</span></div>
-              <p>Avsluta när som helst</p>
-            <% } %>
-          </div>
-          <ul class="lp-price-features">
-            <li>✅ Alla <%= blocks.length %> block upplåsta</li>
-            <li>✅ Teori, video & prov per block</li>
-            <li>✅ AI-rollspel med Jocke (40+ scenarier)</li>
-            <li>✅ Veckans uppdrag + reflektion</li>
-            <li>✅ Nivå-system (Rookie → Apex) + XP</li>
-            <li>✅ Skill-radar & loggbok för real-world actions</li>
-            <li>✅ Delbara LinkedIn-bevis vid nivå-upp</li>
-            <li>✅ Säljordboken (100+ termer)</li>
-            <li>✅ Nya block när de släpps</li>
-          </ul>
-          <a href="/register?plan=premium" class="lp-price-btn lp-price-btn-premium">Kom igång →</a>
-        </div>
-
-        <div class="lp-price-card<% if (earlyBird && earlyBird.active) { %> lp-price-eb<% } %>">
-          <% if (earlyBird && earlyBird.active) { %>
-            <div class="lp-price-popular" style="background:linear-gradient(135deg,#f59e0b,#dc2626);">🔥 Early bird</div>
-          <% } %>
-          <div class="lp-price-header">
-            <h3>Pro</h3>
-            <% if (earlyBird && earlyBird.active) { %>
-              <div style="color:#94a3b8;font-size:1.15rem;line-height:1;margin-bottom:0.4rem;">
-                <span style="text-decoration:line-through;"><%= earlyBird.originalProPrice %> kr/mån</span>
-              </div>
-              <div class="lp-price-amount"><%= earlyBird.earlyProPrice %> kr<span>/mån</span></div>
-              <p style="color:#fbbf24;font-weight:700;">🔒 Priset låst för alltid · ingen bindning · slut <%= earlyBird.endDateHuman %></p>
-            <% } else { %>
-              <div class="lp-price-amount">599 kr<span>/mån</span></div>
-              <p style="color:#fbbf24;">⚡ För seriösa säljare</p>
-            <% } %>
-          </div>
-          <ul class="lp-price-features">
-            <li>✅ Allt i Premium</li>
-            <li>🎙️ <strong>Ladda upp dina verkliga samtal</strong> — Jocke analyserar och ger konkret feedback</li>
-            <li>✅ 15 analyser/månad · max 60 min per samtal</li>
-            <li>✅ Avancerade rollspel — obegränsat</li>
-            <li>✅ Prioriterad Jocke (djupare analys)</li>
-          </ul>
-          <a href="/register?plan=pro" class="lp-price-btn lp-price-btn-pro">Kom igång →</a>
-        </div>
-
-      </div>
-
-      <div style="text-align:center;margin-top:2rem;padding:1.25rem;background:rgba(255,255,255,0.02);border:1px dashed rgba(255,255,255,0.1);border-radius:12px;max-width:640px;margin-left:auto;margin-right:auto;">
-        <p style="color:#cbd5e1;margin:0 0 0.5rem;font-size:0.95rem;"><strong>🏢 Företag?</strong> Hela säljteamet, workshops, custom content, säljanalys.</p>
-        <a href="/foretag" style="color:#a5b4fc;text-decoration:none;font-weight:600;">Skräddarsytt upplägg — kontakta oss →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ BRANSCHER & SOCIALBEVIS ═══════════════════════════════════════════
-       Ersatt fake-citat med faktiska credibility-anchors: branscher, resultat,
-       utmärkelser. Äkta > fabricerat. När riktiga användar-citat samlas in
-       från verkliga betalande kunder läggs de till separat nedan.
-  ══════════════════════════════════════════════════════════════════════ -->
-  <section class="lp-quotes">
-    <div class="lp-section-inner">
-      <div class="lp-section-tag lp-tag-center">TROVÄRDIGHET</div>
-      <h2 class="lp-section-h2 lp-h2-center">Branscher jag levererat resultat i</h2>
-      <p style="text-align:center;color:#94a3b8;max-width:640px;margin:0 auto 2.5rem;font-size:1rem;line-height:1.6;">
-        22+ års aktiv säljerfarenhet — inte teori från kurser utan hands-on arbete åt några av Sveriges största varumärken.
-      </p>
-
-      <!-- Industry badges -->
-      <div style="display:flex;flex-wrap:wrap;gap:0.65rem;justify-content:center;margin-bottom:3rem;">
-        <% const industries = [
-          { icon:'📞', label:'Telekom' },
-          { icon:'📺', label:'Media' },
-          { icon:'⚡', label:'Energi & el' },
-          { icon:'💰', label:'Finans' },
-          { icon:'☁️', label:'SaaS' },
-          { icon:'🔒', label:'Säkerhet' },
-          { icon:'🛠️', label:'Tjänstesektorn' },
-          { icon:'📅', label:'Mötesbokning B2B' },
-          { icon:'🎪', label:'Event- & torgförsäljning' },
-        ]; %>
-        <% industries.forEach(function(ind) { %>
-          <span style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.55rem 1rem;background:rgba(99,102,241,0.08);color:#cbd5e1;border:1px solid rgba(99,102,241,0.22);border-radius:999px;font-size:0.88rem;font-weight:600;">
-            <span><%= ind.icon %></span> <%= ind.label %>
-          </span>
-        <% }); %>
-      </div>
-
-      <!-- Tre faktiska credibility-anchors -->
-      <div class="lp-quotes-grid">
-        <div class="lp-quote">
-          <div style="font-size:2rem;margin-bottom:0.5rem;">🏆</div>
-          <p><strong style="color:#f1f5f9;">Årets Säljbolag</strong><br>
-          Brilliant Values Global AB (mitt bolag) vann Årets Säljbolag — det mest prestigefyllda priset bland hundratals säljpartners hos en av Sveriges största telekomaktörer.</p>
-          <div class="lp-quote-author">Officiell utmärkelse · bransch-erkännande</div>
-        </div>
-        <div class="lp-quote">
-          <div style="font-size:2rem;margin-bottom:0.5rem;">💰</div>
-          <p><strong style="color:#f1f5f9;">200+ MSEK i säljresultat</strong><br>
-          Sammanlagd omsättning över organisationer jag byggt, lett och tränat. Inte extrapolerade siffror — faktiska stängda affärer.</p>
-          <div class="lp-quote-author">22+ års verksamhet · dokumenterat</div>
-        </div>
-        <div class="lp-quote">
-          <div style="font-size:2rem;margin-bottom:0.5rem;">🎯</div>
-          <p><strong style="color:#f1f5f9;">1000+ tränade säljare</strong><br>
-          Flera av mina tidigare deltagare har själva vunnit branschutmärkelser och blivit prisbelönta säljare och ledare på sina egna arbetsplatser.</p>
-          <div class="lp-quote-author">Pedagogiskt track record</div>
-        </div>
-      </div>
-
-      <p style="text-align:center;margin-top:2.5rem;color:#64748b;font-size:0.85rem;">
-        Har du genomgått utbildningen och vill dela din upplevelse?
-        <a href="mailto:info@joakimjaksen.se?subject=Min%20upplevelse%20av%20utbildningen" style="color:#a5b4fc;text-decoration:none;">Skicka din feedback →</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- ══ FAQ ══════════════════════════════════════════════════════════════ -->
-  <section id="faq" class="lp-faq">
-    <div class="lp-section-inner">
-      <div class="lp-section-tag lp-tag-center">VANLIGA FRÅGOR</div>
-      <h2 class="lp-section-h2 lp-h2-center">Allt du undrar</h2>
-
-      <div class="lp-faq-grid">
-
-        <div class="lp-faq-item">
-          <button class="lp-faq-q" onclick="toggleLpFaq(this)" aria-expanded="false" aria-controls="lp-faq-a-1">
-            Är Block 1 & 2 verkligen gratis? <span class="lp-faq-arrow" aria-hidden="true">▾</span>
-          </button>
-          <div class="lp-faq-a" id="lp-faq-a-1">
-            <p>Ja, helt gratis. Inga betalkort, inga dolda avgifter. Du skapar ett konto och börjar direkt med Block 1 — Inledning, och fortsätter till Block 2 — Fundamenten. Uppgradera till Premium när du är redo för resten.</p>
-          </div>
-        </div>
-
-        <div class="lp-faq-item">
-          <button class="lp-faq-q" onclick="toggleLpFaq(this)" aria-expanded="false" aria-controls="lp-faq-a-2">
-            Vad ingår i Premium? <span class="lp-faq-arrow" aria-hidden="true">▾</span>
-          </button>
-          <div class="lp-faq-a" id="lp-faq-a-2">
-            <p>Premium ger dig: alla <%= blocks.length %> block upplåsta, teori + video + prov per block, AI-assistenten Jocke, Säljordboken med 60+ termer, progressspårning och alla framtida block utan extra kostnad. Allt för <%= earlyBird && earlyBird.active ? earlyBird.earlyPrice : 199 %> kr/mån<%= earlyBird && earlyBird.active ? ' (early-bird: priset låst för alltid utan bindning om du tecknar före ' + earlyBird.endDateHuman + ', sen ' + earlyBird.originalPrice + ' kr/mån för nya kunder)' : '' %>.</p>
-          </div>
-        </div>
-
-        <div class="lp-faq-item">
-          <button class="lp-faq-q" onclick="toggleLpFaq(this)" aria-expanded="false" aria-controls="lp-faq-a-3">
-            Vad är AI-assistenten Jocke? <span class="lp-faq-arrow" aria-hidden="true">▾</span>
-          </button>
-          <div class="lp-faq-a" id="lp-faq-a-3">
-            <p>Jocke är en AI-tränad säljcoach med Joakims stil och erfarenhet. Du kan öva invändningar i rollspel, få feedback på din pitch, ställa frågor om specifika säljsituationer — och få svar direkt, dygnet runt. Jocke vet var du är i utbildningen och anpassar sig.</p>
-          </div>
-        </div>
-
-        <div class="lp-faq-item">
-          <button class="lp-faq-q" onclick="toggleLpFaq(this)" aria-expanded="false" aria-controls="lp-faq-a-4">
-            Passar det om jag säljer B2C och inte B2B? <span class="lp-faq-arrow" aria-hidden="true">▾</span>
-          </button>
-          <div class="lp-faq-a" id="lp-faq-a-4">
-            <p>Ja. Grunderna — första intrycket, behovsanalys, invändningshantering, avslutstekniker, mindset — gäller oavsett om du säljer till konsumenter eller företag. Principerna är universella även om vissa exempel är B2B-fokuserade.</p>
-          </div>
-        </div>
-
-        <div class="lp-faq-item">
-          <button class="lp-faq-q" onclick="toggleLpFaq(this)" aria-expanded="false" aria-controls="lp-faq-a-5">
-            Kan jag avsluta när som helst? <span class="lp-faq-arrow" aria-hidden="true">▾</span>
-          </button>
-          <div class="lp-faq-a" id="lp-faq-a-5">
-            <p>Absolut. Du avbokar direkt via din Stripe-kundportal. Du behåller Premium-tillgången till slutet av perioden du betalt. Inga bindningstider, inga påminnelser, inga krångel.</p>
-          </div>
-        </div>
-
-        <div class="lp-faq-item">
-          <button class="lp-faq-q" onclick="toggleLpFaq(this)" aria-expanded="false" aria-controls="lp-faq-a-6">
-            Jag är redan erfaren säljare — finns det värde för mig? <span class="lp-faq-arrow" aria-hidden="true">▾</span>
-          </button>
-          <div class="lp-faq-a" id="lp-faq-a-6">
-            <p>Definitivt. De avancerade blocken — förhandling, LinkedIn, videosamtal, mental styrka, personligt varumärke — är specifikt designade för säljare som vill ta sig från bra till exceptionell. Och Jocke är ovärderlig för att träna specifika situationer du verkligen möter.</p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ FINAL CTA ══════════════════════════════════════════════════════════ -->
-  <section class="lp-final-cta">
-    <div class="lp-final-cta-inner">
-      <figure style="margin:0 auto 1.5rem;max-width:300px;text-align:center;">
-        <img src="/joakim-jaksen-saljcoach.jpg"
-             alt="Joakim Jaksen — säljcoach och säljtränare med 22+ års erfarenhet"
-             width="420" height="420"
-             loading="lazy" decoding="async"
-             style="width:100%;height:auto;border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.06);" />
-        <figcaption style="color:#64748b;font-size:0.85rem;margin-top:0.85rem;font-style:italic;">Bakom varje block: Joakim Jaksen — 22+ år i sälj, 200+ MSEK i resultat.</figcaption>
-      </figure>
-      <div class="lp-final-tag">🎯 Investera i dig själv</div>
-      <h2>Börja med Block 1 & 2. Gratis.</h2>
-      <p>Inget betalkort. Inget löfte. Bara rakt in i det första blocket och se om det ger värde — inom 10 minuter.</p>
-      <a href="/register" class="lp-btn-primary lp-btn-large">Skapa konto och börja nu →</a>
-      <div class="lp-final-trust">
-        <span>✓ Gratis att börja</span>
-        <span>✓ Inget betalkort</span>
-        <span>✓ Klar på 30 sekunder</span>
-      </div>
-      <p class="lp-final-sub">Redan registrerad? <a href="/login">Logga in här</a></p>
-    </div>
-  </section>
-
-  <!-- ══ MOBILE STICKY CTA BAR ════════════════════════════════════════════ -->
-  <div class="lp-sticky-bar" id="lpStickyBar">
-    <a href="/register" class="lp-sticky-btn">Börja gratis →</a>
-    <span class="lp-sticky-sub">Inget betalkort</span>
-  </div>
-
-  <!-- ══ GDPR COOKIE BANNER ══════════════════════════════════════════════════ -->
-  <div class="cookie-banner" id="cookieBanner">
-    <p>Vi använder nödvändiga cookies för att sajten ska fungera. Inga spårningscookies används utan ditt samtycke.
-       <a href="#" onclick="openPrivacyCookie(event)">Läs integritetspolicyn</a></p>
-    <div class="cookie-banner-btns">
-      <button class="cookie-btn-decline" onclick="dismissCookies(false)">Bara nödvändiga</button>
-      <button class="cookie-btn-accept" onclick="dismissCookies(true)">Okej →</button>
-    </div>
-  </div>
+    </section>
 
   </main>
 
-  <!-- ══ FOOTER ══════════════════════════════════════════════════════════════ -->
-  <footer class="lp-footer">
-    <div class="lp-footer-inner">
-      <div class="lp-footer-brand">
-        <div class="lp-footer-logo"><img src="/logo-signature-white.png" alt="Joakim Jaksen" /></div>
-        <p>Säljutbildning som faktiskt fungerar.<br>Byggt av en säljare, för säljare.</p>
+  <footer class="jj-foot">
+    <div class="jj-wrap">
+      <div class="jj-foot-grid">
+        <div>
+          <img src="/logo-signature-white.png" alt="Joakim Jaksen" width="114" height="52" loading="lazy" />
+          <p>Sälj. Entreprenörskap. AI.<br>Uppsala</p>
+        </div>
+        <div>
+          <h4>Utbildning</h4>
+          <ul>
+            <li><a href="/register">Säljutbildningen</a></li>
+            <li><a href="/priser">Priser</a></li>
+            <li><a href="/guide">Invändningsguiden</a></li>
+            <li><a href="/video">Filmen</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Företag</h4>
+          <ul>
+            <li><a href="/foretag">Workshop och genomgång</a></li>
+            <li><a href="#nyhetsbrev">Nyhetsbrev</a></li>
+            <li><a href="https://www.linkedin.com/in/joakimjaksen/" rel="me noopener">LinkedIn</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Konto</h4>
+          <ul>
+            <li><a href="/login">Logga in</a></li>
+            <li><a href="/register">Skapa konto</a></li>
+            <li><a href="/terms">Användarvillkor</a></li>
+            <li><a href="/integritetspolicy">Integritetspolicy</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="lp-footer-links">
-        <a href="#akademin">Akademin</a>
-        <a href="/video">Filmen</a>
-        <a href="/priser">Priser</a>
-        <a href="/foretag">Företag & team</a>
-        <a href="/login">Logga in</a>
-        <a href="/register">Skapa konto</a>
-        <a href="/terms">Användarvillkor</a>
-        <a href="/integritetspolicy">Integritetspolicy</a>
+      <div class="jj-foot-bottom">
+        <span>© <%= new Date().getFullYear() %> Joakim Jaksen / Brilliant Values Global AB</span>
+        <span>
+          <a href="https://www.youtube.com/@Joakim.Jaksen" rel="me noopener">YouTube</a> ·
+          <a href="https://www.tiktok.com/@joakimjaksen" rel="me noopener">TikTok</a> ·
+          <a href="https://www.instagram.com/joakimjaksen" rel="me noopener">Instagram</a>
+        </span>
       </div>
-    </div>
-    <div class="lp-footer-bottom">
-      <p>© 2026 Joakim Jaksen / Brilliant Values Global AB. Alla rättigheter förbehållna.</p>
     </div>
   </footer>
 
+  <div class="jj-cookie" id="jjCookie" role="dialog" aria-label="Cookies">
+    <p>Vi använder bara nödvändiga cookies för att sajten ska fungera. <a href="/integritetspolicy">Läs integritetspolicyn</a></p>
+    <div class="jj-cookie-btns">
+      <button type="button" class="jj-btn jj-btn-sm jj-btn-ghost" onclick="jjCookies(false)">Bara nödvändiga</button>
+      <button type="button" class="jj-btn jj-btn-sm" onclick="jjCookies(true)">Okej</button>
+    </div>
+  </div>
+
   <script>
-    // Account deleted toast
-    if (new URLSearchParams(location.search).get('deleted') === '1') {
-      const t = document.getElementById('deletedToast');
-      t.style.display = 'flex';
-      setTimeout(() => t.style.display = 'none', 6000);
-    }
-
-    // Sticky nav + mobile sticky bar
-    window.addEventListener('scroll', () => {
-      const scrolled = window.scrollY > 60;
-      document.getElementById('lpNav').classList.toggle('lp-nav-scrolled', scrolled);
-      // Show mobile sticky bar after scrolling past hero (~500px)
-      const bar = document.getElementById('lpStickyBar');
-      if (bar) {
-        bar.classList.toggle('visible', window.scrollY > 500);
+    (function () {
+      if (new URLSearchParams(location.search).get('deleted') === '1') {
+        var t = document.getElementById('jjToast');
+        t.style.display = 'flex';
+        setTimeout(function () { t.style.display = 'none'; }, 6000);
       }
-    });
+      var nav = document.getElementById('jjNav');
+      window.addEventListener('scroll', function () { nav.classList.toggle('is-scrolled', window.scrollY > 10); }, { passive: true });
 
-    // Mobile menu
-    function toggleMenu() {
-      const menu = document.getElementById('lpMobileMenu');
-      const btn  = document.getElementById('lpHamburger');
-      const isOpen = menu.classList.toggle('open');
-      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      btn.textContent = isOpen ? '✕' : '☰';
-      btn.setAttribute('aria-label', isOpen ? 'Stäng meny' : 'Öppna meny');
-    }
+      var burger = document.getElementById('jjBurger'), menu = document.getElementById('jjMobmenu');
+      function setMenu(open) {
+        menu.classList.toggle('is-open', open);
+        burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        burger.setAttribute('aria-label', open ? 'Stäng meny' : 'Öppna meny');
+      }
+      burger.addEventListener('click', function () { setMenu(!menu.classList.contains('is-open')); });
+      menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
 
-    // Smooth scroll for anchor links (respects prefers-reduced-motion)
-    (function() {
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      document.querySelectorAll('a[href^="#"]').forEach(a => {
-        a.addEventListener('click', e => {
-          e.preventDefault();
-          const target = document.querySelector(a.getAttribute('href'));
-          if (target) target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
-        });
-      });
-    })();
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.jj-reveal').forEach(function (el) { io.observe(el); });
+      } else {
+        document.querySelectorAll('.jj-reveal').forEach(function (el) { el.classList.add('is-in'); });
+      }
 
-    // Cookie consent banner
-    (function() {
       if (!localStorage.getItem('cookieConsent')) {
-        setTimeout(() => document.getElementById('cookieBanner').classList.add('visible'), 1200);
+        setTimeout(function () { document.getElementById('jjCookie').classList.add('is-visible'); }, 1200);
+      }
+      if (location.hash === '#nyhetsbrev' && /[?&]nyhetsbrev=/.test(location.search)) {
+        document.getElementById('nyhetsbrev').scrollIntoView();
       }
     })();
-
-    function dismissCookies(accepted) {
-      localStorage.setItem('cookieConsent', accepted ? 'all' : 'essential');
-      document.getElementById('cookieBanner').classList.remove('visible');
-    }
-
-    function openPrivacyCookie(e) {
-      e.preventDefault();
-      window.open('/integritetspolicy', '_blank');
-    }
-
-    // Animated counter for stats
-    (function() {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const counters = [
-        { el: document.querySelector('.lp-stat:nth-child(1) .lp-stat-num'), target: 200, suffix: '+', duration: 1200 },
-        { el: document.querySelector('.lp-stat:nth-child(3) .lp-stat-num'), target: 22,  suffix: '+', duration: 900 },
-        { el: document.querySelector('.lp-stat:nth-child(5) .lp-stat-num'), target: 1000, suffix: '+', duration: 1100 },
-      ];
-
-      function animateCounter(el, target, suffix, duration) {
-        const start = performance.now();
-        function update(now) {
-          const progress = Math.min((now - start) / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
-          el.textContent = Math.round(eased * target) + suffix;
-          if (progress < 1) requestAnimationFrame(update);
-        }
-        requestAnimationFrame(update);
-      }
-
-      const statsSection = document.querySelector('.lp-stats');
-      if (!statsSection) return;
-      const obs = new IntersectionObserver(entries => {
-        if (entries[0].isIntersecting) {
-          counters.forEach(c => { if (c.el) animateCounter(c.el, c.target, c.suffix, c.duration); });
-          obs.disconnect();
-        }
-      }, { threshold: 0.5 });
-      obs.observe(statsSection);
-    })();
-
-    // FAQ accordion (landing page)
-    function toggleLpFaq(btn) {
-      const item = btn.closest('.lp-faq-item');
-      const answer = item.querySelector('.lp-faq-a');
-      const arrow = btn.querySelector('.lp-faq-arrow');
-      const isOpen = item.classList.contains('open');
-      // Close all open items
-      document.querySelectorAll('.lp-faq-item.open').forEach(el => {
-        el.classList.remove('open');
-        el.querySelector('.lp-faq-a').style.maxHeight = null;
-        el.querySelector('.lp-faq-arrow').textContent = '▾';
-        el.querySelector('.lp-faq-q').setAttribute('aria-expanded', 'false');
-      });
-      if (!isOpen) {
-        item.classList.add('open');
-        answer.style.maxHeight = answer.scrollHeight + 'px';
-        arrow.textContent = '▴';
-        btn.setAttribute('aria-expanded', 'true');
-      }
+    function jjCookies(all) {
+      localStorage.setItem('cookieConsent', all ? 'all' : 'essential');
+      document.getElementById('jjCookie').classList.remove('is-visible');
     }
   </script>
-
-  <!-- Scroll-reveal animations (respects prefers-reduced-motion) -->
-  <script>
-    (function() {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const els = document.querySelectorAll(
-        '.lp-about-grid, .lp-why-item, .lp-block-card, .lp-price-card, .lp-quote, .lp-faq-item, .lp-stat'
-      );
-      // Precompute index map to avoid O(n) lookup inside observer callback
-      const indexMap = new Map();
-      els.forEach((el, i) => {
-        indexMap.set(el, i);
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(20px)';
-        el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-      });
-      const obs = new IntersectionObserver((entries) => {
-        entries.forEach(e => {
-          if (e.isIntersecting) {
-            const delay = 60 * (indexMap.get(e.target) % 4); // stagger siblings
-            setTimeout(() => {
-              e.target.style.opacity = '1';
-              e.target.style.transform = 'translateY(0)';
-            }, delay);
-            obs.unobserve(e.target);
-          }
-        });
-      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-      els.forEach(el => obs.observe(el));
-    })();
-  </script>
-
-  <!-- Plausible Analytics (privacy-first, no cookies) -->
-  <script defer data-domain="joakimjaksen.se" src="https://plausible.io/js/script.js"></script>
-
 </body>
 </html>

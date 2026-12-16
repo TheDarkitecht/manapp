@@ -1263,7 +1263,34 @@ app.get('/', (req, res) => {
     const referrer = findUserByReferralCode(req.session.pendingReferralCode);
     if (referrer) referrerName = referrer.username;
   }
-  res.render('landing', { blocks: salesBlocks, referrerName });
+  res.render('landing', {
+    blocks: salesBlocks,
+    referrerName,
+    csrfToken: generateCsrfToken(req),
+    nyhetsbrev: ['ok', 'email', 'consent'].includes(req.query.nyhetsbrev) ? req.query.nyhetsbrev : null,
+  });
+});
+
+// ── Nyhetsbrev (startsidan) ───────────────────────────────────────────────────
+// Sparas i leads-tabellen med källan "nyhetsbrev:" plus valda ämnen, t.ex.
+// "nyhetsbrev:ai,salj". Inget mejl skickas härifrån; utskicken görs separat.
+const NYHETSBREV_AMNEN = ['ai', 'salj', 'entreprenorskap'];
+app.post('/nyhetsbrev', guideLimiter, verifyCsrf, (req, res) => {
+  const email   = String(req.body.email || '').trim().toLowerCase();
+  const consent = !!req.body.consent;
+  const honey   = String(req.body.company || '').trim();
+  if (honey) return res.redirect('/?nyhetsbrev=ok#nyhetsbrev');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200) return res.redirect('/?nyhetsbrev=email#nyhetsbrev');
+  if (!consent) return res.redirect('/?nyhetsbrev=consent#nyhetsbrev');
+  const valda = [].concat(req.body.amne || []).map(String).filter(a => NYHETSBREV_AMNEN.includes(a));
+  const source = 'nyhetsbrev:' + (valda.length ? valda.join(',') : 'alla');
+  try { saveLead(email, source, consent, req.ip); }
+  catch (e) { console.error('nyhetsbrev saveLead error:', e.message); }
+  const escN = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  notifyOwner('Ny prenumerant på nyhetsbrevet',
+    `<p><strong>${escN(email)}</strong> prenumererar. Ämnen: ${escN(valda.join(', ') || 'alla')}.</p>`
+  ).catch(err => console.error('nyhetsbrev notify error:', err.message));
+  res.redirect('/?nyhetsbrev=ok#nyhetsbrev');
 });
 
 // ── Login ─────────────────────────────────────────────────────────────────────
