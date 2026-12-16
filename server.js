@@ -35,7 +35,7 @@ const {
   getContinueTarget, getBlockTimeAnalytics,
   logPageView, updateLastPageViewDuration, cleanupOldPageViews, flushAnalytics,
   logFunnelEvent, getFunnelStats, getRecentFunnelEvents, backfillRegisterEvents,
-  saveLead, countLeads, getLeads,
+  saveLead, countLeads, getLeads, saveGenomgang, getGenomgangar,
   upsertBlockAudio, getBlockAudio, listBlockAudios, deleteBlockAudio,
   sessionGet, sessionSet, sessionDestroy, sessionCleanupExpired,
   isStripeEventProcessed, markStripeEventProcessed, cleanupOldStripeEvents,
@@ -1257,6 +1257,8 @@ const TURNSTILE_SITE_KEY = process.env['TURNSTILE_SITE_KEY'] || '1x0000000000000
 
 app.get('/', (req, res) => {
   if (req.session?.userId) return res.redirect('/dashboard');
+  // Sidan bär en CSRF-token per session: får aldrig cachas i CDN.
+  res.set('Cache-Control', 'private, no-store');
   // Om ?ref= sparats i sessionen, skicka referrer-namnet till landing så vi kan visa banner
   let referrerName = null;
   if (req.session.pendingReferralCode) {
@@ -1267,25 +1269,42 @@ app.get('/', (req, res) => {
     blocks: salesBlocks,
     referrerName,
     csrfToken: generateCsrfToken(req),
-    nyhetsbrev: ['ok', 'email', 'consent'].includes(req.query.nyhetsbrev) ? req.query.nyhetsbrev : null,
-    genomgang:  ['ok', 'fel'].includes(req.query.genomgang) ? req.query.genomgang : null,
+    nyhetsbrev: ['ok', 'email', 'consent', 'rate', 'session'].includes(req.query.nyhetsbrev) ? req.query.nyhetsbrev : null,
+    genomgang:  ['ok', 'fel', 'rate', 'session'].includes(req.query.genomgang) ? req.query.genomgang : null,
   });
 });
 
+// ── Formulären på startsidan: egna gränser och CSRF som skickar tillbaka ─────
+// till formuläret med ett meddelande i stället för en 403-sida, så att inget lead tappas.
+const startLimiter = (param, max) => rateLimit({
+  windowMs: 60 * 60 * 1000, max, standardHeaders: true, legacyHeaders: false,
+  handler: (req, res) => res.redirect(`/?${param}=rate#${param === 'genomgang' ? 'boka' : 'nyhetsbrev'}`),
+});
+const genomgangLimiter  = startLimiter('genomgang', 20);
+const nyhetsbrevLimiter = startLimiter('nyhetsbrev', 20);
+const csrfTillbaka = (param, ankare) => (req, res, next) => {
+  const token = req.body?._csrf;
+  if (!token || token !== req.session.csrfToken) return res.redirect(`/?${param}=session#${ankare}`);
+  next();
+};
+
 // ── Bokning av genomgång (startsidan) ─────────────────────────────────────────
-// Sparar e-posten i leads (källa "genomgang") och mejlar Joakim alla fält.
-app.post('/genomgang', guideLimiter, verifyCsrf, (req, res) => {
+// Sparas i tabellen genomgangar (inte i leads: ingen har samtyckt till utskick)
+// och mejlas till Joakim. Syns i /admin/leads.
+app.post('/genomgang', genomgangLimiter, csrfTillbaka('genomgang', 'boka'), (req, res) => {
   const f = k => String(req.body[k] || '').trim();
   if (f('website')) return res.redirect('/?genomgang=ok#boka');
   const namn = f('namn').slice(0, 100), foretag = f('foretag').slice(0, 120);
   const email = f('email').toLowerCase().slice(0, 200), telefon = f('telefon').slice(0, 40), saljare = f('saljare').slice(0, 30);
+  const behov = f('behov').slice(0, 600);
   if (!namn || !foretag || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.redirect('/?genomgang=fel#boka');
-  try { saveLead(email, 'genomgang', true, req.ip); }
-  catch (e) { console.error('genomgang saveLead error:', e.message); }
+  try { saveGenomgang({ namn, foretag, email, telefon, saljare, behov, ip: req.ip }); }
+  catch (e) { console.error('saveGenomgang error:', e.message); }
   const esc = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   notifyOwner('Ny förfrågan: genomgång AI i säljorganisationen',
     `<p><strong>${esc(namn)}</strong>, ${esc(foretag)}</p>
      <p>E-post: ${esc(email)}<br>Telefon: ${esc(telefon) || 'ej angivet'}<br>Antal säljare: ${esc(saljare) || 'ej angivet'}</p>
+     <p>Vad de vill få ut av AI i säljet: ${esc(behov) || 'ej angivet'}</p>
      <p>Svara inom en arbetsdag, det är utlovat på sajten.</p>`
   ).catch(err => console.error('genomgang notify error:', err.message));
   res.redirect('/?genomgang=ok#boka');
@@ -1295,7 +1314,7 @@ app.post('/genomgang', guideLimiter, verifyCsrf, (req, res) => {
 // Sparas i leads-tabellen med källan "nyhetsbrev:" plus valda ämnen, t.ex.
 // "nyhetsbrev:ai,salj". Inget mejl skickas härifrån; utskicken görs separat.
 const NYHETSBREV_AMNEN = ['ai', 'salj', 'entreprenorskap'];
-app.post('/nyhetsbrev', guideLimiter, verifyCsrf, (req, res) => {
+app.post('/nyhetsbrev', nyhetsbrevLimiter, csrfTillbaka('nyhetsbrev', 'nyhetsbrev'), (req, res) => {
   const email   = String(req.body.email || '').trim().toLowerCase();
   const consent = !!req.body.consent;
   const honey   = String(req.body.company || '').trim();
@@ -3614,7 +3633,16 @@ app.get('/admin/leads', requireLogin, requireAdmin, (req, res) => {
       <td style="font-size:0.72rem;color:${l.consent ? '#34d399' : '#f87171'};">${l.consent ? 'ja' : 'nej'}</td>
       <td style="font-size:0.72rem;color:#64748b;">${esc(l.created_at)}</td>
     </tr>`).join('');
-  const allEmails = leads.map(l => l.email).join(', ');
+  const allEmails = leads.filter(l => l.consent).map(l => l.email).join(', ');
+  const gg = getGenomgangar(500);
+  const ggRows = gg.map(g => `
+    <tr>
+      <td style="font-size:0.72rem;color:#64748b;">${esc(g.created_at)}</td>
+      <td style="font-size:0.85rem;color:#f1f5f9;">${esc(g.namn)}<br><span style="color:#94a3b8;">${esc(g.foretag)}</span></td>
+      <td style="font-size:0.8rem;">${esc(g.email)}<br>${esc(g.telefon || '')}</td>
+      <td style="font-size:0.8rem;">${esc(g.saljare || '')}</td>
+      <td style="font-size:0.8rem;color:#cbd5e1;">${esc(g.behov || '')}</td>
+    </tr>`).join('');
   res.send(`
     <!DOCTYPE html><html lang="sv"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Leads — nedladdningar</title>
     <style>body{margin:0;padding:1.5rem;font-family:system-ui;background:#0f172a;color:#e2e8f0;}
@@ -3631,7 +3659,13 @@ app.get('/admin/leads', requireLogin, requireAdmin, (req, res) => {
     textarea{width:100%;box-sizing:border-box;margin-top:1.5rem;background:#1e293b;color:#cbd5e1;border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:0.7rem;font-size:0.78rem;min-height:70px;}
     </style></head><body>
     <div class="nav"><a href="/admin">← Admin</a></div>
-    <h1>📥 Leads — nedladdningar av guiden</h1>
+    <h1>Förfrågningar om genomgång</h1>
+    <p style="color:#94a3b8;font-size:0.88rem;margin:0 0 1rem;">Från formuläret på startsidan. Inget samtycke till utskick: kontakta bara om genomgången. Svar utlovat inom en arbetsdag.</p>
+    <table style="margin-bottom:2.5rem;">
+      <thead><tr><th>Inkom</th><th>Namn / företag</th><th>Kontakt</th><th>Säljare</th><th>Vill få ut</th></tr></thead>
+      <tbody>${ggRows || '<tr><td colspan="5" style="text-align:center;padding:2rem;color:#64748b;">Inga förfrågningar än.</td></tr>'}</tbody>
+    </table>
+    <h1>📥 Leads: guiden och nyhetsbrevet</h1>
     <p style="color:#94a3b8;font-size:0.88rem;margin:0;">Alla som fyllt i mejl på /guide. Nyast först. Du får även ett mejl varje gång någon laddar ner.</p>
     <div class="stats">
       <div class="stat"><strong>${leads.length}</strong><span>Totalt antal leads</span></div>
@@ -3641,7 +3675,7 @@ app.get('/admin/leads', requireLogin, requireAdmin, (req, res) => {
       <thead><tr><th>ID</th><th>E-post</th><th>Källa</th><th>Consent</th><th>Nedladdad</th></tr></thead>
       <tbody>${rows || '<tr><td colspan="5" style="text-align:center;padding:2rem;color:#64748b;">Inga nedladdningar än.</td></tr>'}</tbody>
     </table>
-    ${leads.length ? `<label style="font-size:0.78rem;color:#94a3b8;display:block;margin-top:1.2rem;">Alla mejl (kopiera för utskick):</label><textarea readonly onclick="this.select()">${esc(allEmails)}</textarea>` : ''}
+    ${leads.length ? `<label style="font-size:0.78rem;color:#94a3b8;display:block;margin-top:1.2rem;">Alla mejl med samtycke (kopiera för utskick):</label><textarea readonly onclick="this.select()">${esc(allEmails)}</textarea>` : ''}
     </body></html>
   `);
 });

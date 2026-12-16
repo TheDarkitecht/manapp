@@ -415,6 +415,19 @@ async function initDatabase() {
 
   // Leads (lead-magnet email capture — /guide). Separate from user accounts.
   db.run(`
+    CREATE TABLE IF NOT EXISTS genomgangar (
+      id         INTEGER PRIMARY KEY AUTOINCREMENT,
+      namn       TEXT NOT NULL,
+      foretag    TEXT NOT NULL,
+      email      TEXT NOT NULL,
+      telefon    TEXT,
+      saljare    TEXT,
+      behov      TEXT,
+      ip         TEXT,
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    )
+  `);
+  db.run(`
     CREATE TABLE IF NOT EXISTS leads (
       id         INTEGER PRIMARY KEY AUTOINCREMENT,
       email      TEXT    NOT NULL UNIQUE,
@@ -1329,6 +1342,20 @@ function saveLead(email, source, consent, ip) {
     [String(email || '').trim().toLowerCase(), source || null, consent ? 1 : 0, ip || null]
   );
   saveDb();
+}
+// ── Förfrågningar om genomgång (startsidan). Inget samtycke till utskick. ──────
+function saveGenomgang({ namn, foretag, email, telefon, saljare, behov, ip }) {
+  db.run(
+    `INSERT INTO genomgangar (namn, foretag, email, telefon, saljare, behov, ip) VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    [namn, foretag, email, telefon || null, saljare || null, behov || null, ip || null]
+  );
+  saveDb();
+}
+function getGenomgangar(limit = 500) {
+  const s = db.prepare('SELECT * FROM genomgangar ORDER BY id DESC LIMIT ?');
+  s.bind([limit]); const rows = [];
+  while (s.step()) rows.push(s.getAsObject());
+  s.free(); return rows;
 }
 function countLeads() {
   const s = db.prepare('SELECT COUNT(*) AS n FROM leads');
@@ -3848,7 +3875,7 @@ module.exports = {
   // Funnel events (aktivering/konvertering)
   logFunnelEvent, getFunnelStats, getRecentFunnelEvents, backfillRegisterEvents,
   // Lead-magnet email capture (/guide)
-  saveLead, countLeads, getLeads,
+  saveLead, countLeads, getLeads, saveGenomgang, getGenomgangar,
   // Block audio (TTS/inspelat per block)
   upsertBlockAudio, getBlockAudio, listBlockAudios, deleteBlockAudio,
   // Session store

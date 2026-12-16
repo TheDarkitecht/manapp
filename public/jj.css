@@ -134,7 +134,7 @@ body.jj {
 .jj-biz li::before { content: counter(b, decimal-leading-zero); font-weight: 800; color: #ff8a73; font-size: 15px; padding-top: 3px; }
 .jj-biz-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; font-weight: 700; font-size: 16px; color: var(--vit); margin: 0 0 10px; }
 .jj-biz-meta span + span::before { content: ""; display: inline-block; width: 5px; height: 5px; background: #ff8a73; border-radius: 50%; margin-right: 22px; vertical-align: middle; transform: translateY(-2px); }
-.jj-biz-note { font-size: 15px !important; color: #9aa1b2 !important; margin: 0 0 28px !important; }
+.jj-biz-note { font-size: 17px !important; color: #e6e8ee !important; border-left: 3px solid #ff6a52; padding-left: 14px; margin: 0 0 8px !important; }
 .jj-dark .jj-btn { background: var(--vit); color: var(--blak) !important; border-color: var(--vit); }
 .jj-dark .jj-btn:hover { background: var(--penna); border-color: var(--penna); color: var(--vit) !important; }
 .jj-biz-photo { margin: 0; position: relative; }
@@ -212,10 +212,13 @@ body.jj {
 .jj-bokform .jj-msg { grid-column: 1 / -1; }
 .jj-field span { display: block; font-weight: 700; font-size: 15px; color: var(--vit); margin-bottom: 7px; }
 .jj-field small { font-weight: 500; color: #9aa1b2; }
-.jj-field input, .jj-field select { width: 100%; font: inherit; font-size: 17px; padding: 13px 14px; border: 2px solid rgba(255,255,255,.35); background: rgba(255,255,255,.06); color: var(--vit); border-radius: 0; }
+.jj-field input, .jj-field select, .jj-field textarea { width: 100%; font: inherit; font-size: 17px; padding: 13px 14px; border: 2px solid rgba(255,255,255,.35); background: rgba(255,255,255,.06); color: var(--vit); border-radius: 0; }
 .jj-field select option { color: var(--blak); }
-.jj-field input:focus, .jj-field select:focus { outline: none; border-color: #ff6a52; background: rgba(255,255,255,.1); }
+.jj-field input:focus, .jj-field select:focus, .jj-field textarea:focus { outline: none; border-color: #ff6a52; background: rgba(255,255,255,.1); }
 .jj-bokform .jj-btn { justify-content: center; }
+.jj-field-wide { grid-column: 1 / -1; }
+.jj-field textarea { resize: vertical; min-height: 88px; }
+.jj-sec-line { border-top: 2px solid var(--blak); }
 .jj-formnote { grid-column: 1 / -1; margin: 0; font-size: 14px; color: #9aa1b2; }
 .jj-formnote a { color: #d3d7e0; }
 .jj-nav-cta-mob { display: none !important; }
@@ -227,8 +230,6 @@ body.jj {
   .jj-ring svg { animation-delay: .2s; }
   .js .jj-reveal { opacity: 0; transform: translateY(10px); transition: opacity .35s ease, transform .35s ease; }
   .js .jj-reveal.is-in { opacity: 1; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) {
 }
 
 /* ── Responsivt ──────────────────────────────────── */
@@ -259,11 +260,14 @@ body.jj {
 }
 @media (max-width: 480px) {
   .jj-logo img { height: 40px; }
-  .jj-h1 { font-size: 42px; }
   .jj-ctas .jj-btn { width: 100%; justify-content: center; }
   .jj-input-row { flex-direction: column; }
   .jj-form input[type=email] { border-right: 2px solid var(--blak); border-bottom: 0; }
   .jj-input-row .jj-btn { justify-content: center; }
+  .jj-hero { padding-top: 28px; }
+  .jj-kicker { margin-bottom: 16px; font-size: 13px; }
+  .jj-h1 { font-size: 38px; margin-bottom: 20px; }
+  .jj-lead { font-size: 17px; margin-bottom: 24px; }
   .jj-foot-grid { grid-template-columns: 1fr; }
   .jj-bokform { grid-template-columns: 1fr; }
 }
