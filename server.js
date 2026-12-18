@@ -1301,10 +1301,10 @@ app.post('/genomgang', genomgangLimiter, csrfTillbaka('genomgang', 'boka'), (req
   try { saveGenomgang({ namn, foretag, email, telefon, saljare, behov, ip: req.ip }); }
   catch (e) { console.error('saveGenomgang error:', e.message); }
   const esc = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  notifyOwner('Ny förfrågan: genomgång AI i säljorganisationen',
+  notifyOwner('Ny förfrågan: kostnadsfri AI-genomgång',
     `<p><strong>${esc(namn)}</strong>, ${esc(foretag)}</p>
-     <p>E-post: ${esc(email)}<br>Telefon: ${esc(telefon) || 'ej angivet'}<br>Antal säljare: ${esc(saljare) || 'ej angivet'}</p>
-     <p>Vad de vill få ut av AI i säljet: ${esc(behov) || 'ej angivet'}</p>
+     <p>E-post: ${esc(email)}<br>Telefon: ${esc(telefon) || 'ej angivet'}<br>Antal anställda: ${esc(saljare) || 'ej angivet'}</p>
+     <p>Vad som tar mest tid i dag: ${esc(behov) || 'ej angivet'}</p>
      <p>Svara inom en arbetsdag, det är utlovat på sajten.</p>`
   ).catch(err => console.error('genomgang notify error:', err.message));
   res.redirect('/?genomgang=ok#boka');
@@ -3662,7 +3662,7 @@ app.get('/admin/leads', requireLogin, requireAdmin, (req, res) => {
     <h1>Förfrågningar om genomgång</h1>
     <p style="color:#94a3b8;font-size:0.88rem;margin:0 0 1rem;">Från formuläret på startsidan. Inget samtycke till utskick: kontakta bara om genomgången. Svar utlovat inom en arbetsdag.</p>
     <table style="margin-bottom:2.5rem;">
-      <thead><tr><th>Inkom</th><th>Namn / företag</th><th>Kontakt</th><th>Säljare</th><th>Vill få ut</th></tr></thead>
+      <thead><tr><th>Inkom</th><th>Namn / företag</th><th>Kontakt</th><th>Anställda</th><th>Tar mest tid</th></tr></thead>
       <tbody>${ggRows || '<tr><td colspan="5" style="text-align:center;padding:2rem;color:#64748b;">Inga förfrågningar än.</td></tr>'}</tbody>
     </table>
     <h1>📥 Leads: guiden och nyhetsbrevet</h1>

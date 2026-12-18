@@ -78,6 +78,7 @@ body.jj {
 .jj-kicker i { font-style: normal; color: var(--penna); }
 .jj-h1 { font-size: clamp(44px, 7.2vw, 96px); line-height: .98; letter-spacing: -.035em; font-weight: 850; margin: 0 0 32px; }
 .jj-mark { position: relative; white-space: nowrap; }
+.jj-h1-sub { display: block; margin-top: .18em; color: var(--blak-3); }
 .jj-mark svg { position: absolute; left: -2%; width: 104%; bottom: -.2em; height: .32em; overflow: visible; pointer-events: none; }
 .jj-mark path { fill: none; stroke: var(--penna); stroke-width: 6px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
 @keyframes jj-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -4% 0 0); } }
@@ -103,7 +104,7 @@ body.jj {
 .jj-sec-head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: clamp(40px, 5vw, 64px); }
 .jj-eyebrow { font-weight: 800; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--penna-mork); margin: 0 0 16px; }
 .jj-h2 { font-size: clamp(36px, 4.8vw, 64px); line-height: 1.02; letter-spacing: -.03em; font-weight: 850; margin: 0; }
-.jj-sec-head p { margin: 0; color: var(--blak-2); font-size: 19px; max-width: 30em; }
+.jj-sec-head p:not(.jj-eyebrow) { margin: 0; color: var(--blak-2); font-size: 19px; max-width: 30em; }
 
 /* Tre ben */
 .jj-legs { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--blak); }
@@ -224,6 +225,43 @@ body.jj {
 .jj-nav-cta-mob { display: none !important; }
 .jj-foot-h { color: var(--vit); font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin: 6px 0 14px; }
 
+/* Problemet: före och efter */
+.jj-contrast { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--blak); }
+.jj-contrast > div { padding: 28px 32px 8px 0; }
+.jj-contrast > div + div { padding-left: 32px; padding-right: 0; border-left: 1px solid var(--linje); }
+.jj-contrast-h { font-weight: 800; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: var(--blak-3); margin: 0 0 14px; }
+.jj-contrast-h-ok { color: var(--penna-mork); }
+.jj-contrast ul { list-style: none; padding: 0; margin: 0; }
+.jj-contrast li { padding: 14px 0 14px 34px; border-top: 1px solid var(--linje); font-size: 18px; position: relative; }
+.jj-contrast > div:first-child li { color: var(--blak-2); }
+.jj-contrast > div:first-child li::before { content: "×"; position: absolute; left: 4px; top: 11px; font-weight: 800; color: var(--blak-3); font-size: 20px; }
+.jj-contrast > div + div li::before { content: ""; position: absolute; left: 2px; top: 20px; width: 18px; height: 9px; border-left: 3px solid var(--penna); border-bottom: 3px solid var(--penna); transform: rotate(-45deg); }
+
+/* Metoden */
+.jj-steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid rgba(255,255,255,.85); }
+.jj-steps li { padding: 30px 32px 32px 0; border-right: 1px solid rgba(255,255,255,.16); }
+.jj-steps li + li { padding-left: 32px; }
+.jj-steps li:last-child { border-right: 0; padding-right: 0; }
+.jj-step-num { font-weight: 800; font-size: 15px; color: #ff8a73; letter-spacing: .08em; }
+.jj-steps h3 { color: var(--vit); font-size: clamp(30px, 3vw, 40px); letter-spacing: -.03em; font-weight: 850; margin: 14px 0 12px; line-height: 1; }
+.jj-steps p { color: #cfd3dd; font-size: 17px; margin: 0; }
+.jj-dark .jj-sec-head p:not(.jj-eyebrow) { color: #cfd3dd; }
+.jj-offer { display: grid; grid-template-columns: .8fr 1.2fr; gap: 32px; align-items: center; margin-top: clamp(40px, 5vw, 64px); padding: 32px 36px; border: 2px solid rgba(255,255,255,.85); }
+.jj-offer-name { color: var(--vit); font-weight: 850; font-size: 22px; letter-spacing: -.01em; margin: 0; }
+.jj-offer .jj-price { margin: 12px 0 0 !important; }
+.jj-offer ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 28px; }
+.jj-offer li { color: var(--vit); font-size: 17px; padding-left: 28px; position: relative; }
+.jj-offer li::before { content: ""; position: absolute; left: 2px; top: 7px; width: 14px; height: 7px; border-left: 3px solid #ff6a52; border-bottom: 3px solid #ff6a52; transform: rotate(-45deg); }
+
+/* Byggt hos oss */
+.jj-built { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid var(--blak); }
+.jj-built > div { padding: 26px 24px 8px 0; border-right: 1px solid var(--linje); }
+.jj-built > div + div { padding-left: 24px; }
+.jj-built > div:last-child { border-right: 0; }
+.jj-built-tag { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--penna-mork); }
+.jj-built h3 { font-size: 24px; font-weight: 800; letter-spacing: -.02em; margin: 10px 0 8px; }
+.jj-built p { margin: 0; color: var(--blak-2); font-size: 16px; }
+
 /* Inflyttning vid scroll */
 @media (prefers-reduced-motion: no-preference) {
   .jj-mark svg, .jj-ring svg { animation: jj-draw .9s .45s cubic-bezier(.6,.1,.3,1) backwards; }
@@ -255,6 +293,14 @@ body.jj {
   .jj-legs { grid-template-columns: 1fr; }
   .jj-leg, .jj-leg + .jj-leg { padding: 28px 0 32px; border-right: 0; border-bottom: 1px solid var(--linje); }
   .jj-cos { grid-template-columns: 1fr; }
+  .jj-contrast, .jj-steps, .jj-offer { grid-template-columns: 1fr; }
+  .jj-contrast > div, .jj-contrast > div + div { padding: 24px 0 8px; border-left: 0; }
+  .jj-steps li, .jj-steps li + li { padding: 24px 0; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.16); }
+  .jj-offer { padding: 24px; }
+  .jj-built { grid-template-columns: 1fr 1fr; }
+  .jj-built > div:nth-child(2) { border-right: 0; }
+  .jj-built > div:nth-child(3) { padding-left: 0; }
+  .jj-built > div:nth-child(n+3) { border-top: 1px solid var(--linje); }
   .jj-co, .jj-co:nth-child(even) { padding: 24px 0; border-left: 0; }
   .jj-foot-grid { grid-template-columns: 1fr 1fr; }
 }
@@ -270,4 +316,6 @@ body.jj {
   .jj-lead { font-size: 17px; margin-bottom: 24px; }
   .jj-foot-grid { grid-template-columns: 1fr; }
   .jj-bokform { grid-template-columns: 1fr; }
+  .jj-offer ul, .jj-built { grid-template-columns: 1fr; }
+  .jj-built > div, .jj-built > div + div { padding: 20px 0; border-right: 0; border-top: 1px solid var(--linje); }
 }
