@@ -447,6 +447,8 @@ async function initDatabase() {
     "ALTER TABLE users ADD COLUMN gdpr               INTEGER NOT NULL DEFAULT 0",
     "ALTER TABLE users ADD COLUMN gdpr_at            TEXT",
     "ALTER TABLE users ADD COLUMN created_at         TEXT    DEFAULT (datetime('now'))",
+    "ALTER TABLE genomgangar ADD COLUMN paket TEXT",
+    "ALTER TABLE genomgangar ADD COLUMN typ TEXT",
     "ALTER TABLE users ADD COLUMN stripe_customer_id TEXT",
     "ALTER TABLE users ADD COLUMN last_login         TEXT",
     // pw_version increments on every password change; sessions store a copy and are
@@ -1344,10 +1346,10 @@ function saveLead(email, source, consent, ip) {
   saveDb();
 }
 // ── Förfrågningar om genomgång (startsidan). Inget samtycke till utskick. ──────
-function saveGenomgang({ namn, foretag, email, telefon, saljare, behov, ip }) {
+function saveGenomgang({ namn, foretag, email, telefon, saljare, behov, paket, typ, ip }) {
   db.run(
-    `INSERT INTO genomgangar (namn, foretag, email, telefon, saljare, behov, ip) VALUES (?, ?, ?, ?, ?, ?, ?)`,
-    [namn, foretag, email, telefon || null, saljare || null, behov || null, ip || null]
+    `INSERT INTO genomgangar (namn, foretag, email, telefon, saljare, behov, paket, typ, ip) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    [namn, foretag || '', email, telefon || null, saljare || null, behov || null, paket || null, typ || null, ip || null]
   );
   saveDb();
 }

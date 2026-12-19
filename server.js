@@ -1271,6 +1271,9 @@ app.get('/', (req, res) => {
     csrfToken: generateCsrfToken(req),
     nyhetsbrev: ['ok', 'email', 'consent', 'rate', 'session'].includes(req.query.nyhetsbrev) ? req.query.nyhetsbrev : null,
     genomgang:  ['ok', 'fel', 'rate', 'session'].includes(req.query.genomgang) ? req.query.genomgang : null,
+    paketer: PAKET,
+    valtPaket: PAKET[req.query.paket] ? req.query.paket : 'genomgang',
+    valdTyp: req.query.typ === 'kop' ? 'kop' : 'mote',
   });
 });
 
@@ -1288,6 +1291,17 @@ const csrfTillbaka = (param, ankare) => (req, res, next) => {
   next();
 };
 
+// Paketen på startsidan. "Köp" = beställning mot faktura (ingen kortbetalning än).
+const PAKET = {
+  'genomgang':    { namn: 'Kostnadsfri genomgång, 30 min', pris: '0 kr' },
+  'ai-start':     { namn: 'AI-start', pris: '29 000 kr exkl. moms (introduktionspris)' },
+  'ai-verkstad':  { namn: 'AI-verkstad 1:1, 2 timmar', pris: '3 995 kr exkl. moms' },
+  'saljcoach':    { namn: 'Säljcoachning 1:1, 60 min', pris: '1 995 kr exkl. moms' },
+  'bollplank':    { namn: 'Bollplank 1:1, 60 min', pris: '1 995 kr exkl. moms' },
+  'mentorskap':   { namn: 'Mentorskap', pris: '4 995 kr/mån exkl. moms' },
+  'foretag':      { namn: 'Workshop, föreläsning eller samarbete', pris: 'offert' },
+};
+
 // ── Bokning av genomgång (startsidan) ─────────────────────────────────────────
 // Sparas i tabellen genomgangar (inte i leads: ingen har samtyckt till utskick)
 // och mejlas till Joakim. Syns i /admin/leads.
@@ -1297,14 +1311,18 @@ app.post('/genomgang', genomgangLimiter, csrfTillbaka('genomgang', 'boka'), (req
   const namn = f('namn').slice(0, 100), foretag = f('foretag').slice(0, 120);
   const email = f('email').toLowerCase().slice(0, 200), telefon = f('telefon').slice(0, 40), saljare = f('saljare').slice(0, 30);
   const behov = f('behov').slice(0, 600);
-  if (!namn || !foretag || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.redirect('/?genomgang=fel#boka');
-  try { saveGenomgang({ namn, foretag, email, telefon, saljare, behov, ip: req.ip }); }
+  const paket = PAKET[f('paket')] ? f('paket') : 'genomgang';
+  const typ = f('typ') === 'kop' && paket !== 'genomgang' ? 'kop' : 'mote';
+  if (!namn || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.redirect(`/?genomgang=fel&paket=${paket}&typ=${typ}#boka`);
+  try { saveGenomgang({ namn, foretag, email, telefon, saljare, behov, paket, typ, ip: req.ip }); }
   catch (e) { console.error('saveGenomgang error:', e.message); }
   const esc = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  notifyOwner('Ny förfrågan: kostnadsfri AI-genomgång',
-    `<p><strong>${esc(namn)}</strong>, ${esc(foretag)}</p>
+  const p = PAKET[paket];
+  notifyOwner(typ === 'kop' ? `Ny beställning: ${p.namn} (${p.pris})` : `Ny mötesförfrågan: ${p.namn}`,
+    `<p><strong>${typ === 'kop' ? 'BESTÄLLNING, skicka faktura' : 'Vill boka möte'}</strong>: ${esc(p.namn)}, ${esc(p.pris)}</p>
+     <p><strong>${esc(namn)}</strong>${foretag ? ', ' + esc(foretag) : ''}</p>
      <p>E-post: ${esc(email)}<br>Telefon: ${esc(telefon) || 'ej angivet'}<br>Antal anställda: ${esc(saljare) || 'ej angivet'}</p>
-     <p>Vad som tar mest tid i dag: ${esc(behov) || 'ej angivet'}</p>
+     <p>Meddelande: ${esc(behov) || 'ej angivet'}</p>
      <p>Svara inom en arbetsdag, det är utlovat på sajten.</p>`
   ).catch(err => console.error('genomgang notify error:', err.message));
   res.redirect('/?genomgang=ok#boka');
@@ -3638,6 +3656,7 @@ app.get('/admin/leads', requireLogin, requireAdmin, (req, res) => {
   const ggRows = gg.map(g => `
     <tr>
       <td style="font-size:0.72rem;color:#64748b;">${esc(g.created_at)}</td>
+      <td style="font-size:0.8rem;">${g.typ === 'kop' ? '<strong style="color:#4ade80;">KÖP</strong> ' : 'Möte '}${esc((PAKET[g.paket] || PAKET.genomgang).namn)}</td>
       <td style="font-size:0.85rem;color:#f1f5f9;">${esc(g.namn)}<br><span style="color:#94a3b8;">${esc(g.foretag)}</span></td>
       <td style="font-size:0.8rem;">${esc(g.email)}<br>${esc(g.telefon || '')}</td>
       <td style="font-size:0.8rem;">${esc(g.saljare || '')}</td>
@@ -3659,11 +3678,11 @@ app.get('/admin/leads', requireLogin, requireAdmin, (req, res) => {
     textarea{width:100%;box-sizing:border-box;margin-top:1.5rem;background:#1e293b;color:#cbd5e1;border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:0.7rem;font-size:0.78rem;min-height:70px;}
     </style></head><body>
     <div class="nav"><a href="/admin">← Admin</a></div>
-    <h1>Förfrågningar om genomgång</h1>
+    <h1>Beställningar och mötesförfrågningar</h1>
     <p style="color:#94a3b8;font-size:0.88rem;margin:0 0 1rem;">Från formuläret på startsidan. Inget samtycke till utskick: kontakta bara om genomgången. Svar utlovat inom en arbetsdag.</p>
     <table style="margin-bottom:2.5rem;">
-      <thead><tr><th>Inkom</th><th>Namn / företag</th><th>Kontakt</th><th>Anställda</th><th>Tar mest tid</th></tr></thead>
-      <tbody>${ggRows || '<tr><td colspan="5" style="text-align:center;padding:2rem;color:#64748b;">Inga förfrågningar än.</td></tr>'}</tbody>
+      <thead><tr><th>Inkom</th><th>Gäller</th><th>Namn / företag</th><th>Kontakt</th><th>Anställda</th><th>Meddelande</th></tr></thead>
+      <tbody>${ggRows || '<tr><td colspan="6" style="text-align:center;padding:2rem;color:#64748b;">Inga förfrågningar än.</td></tr>'}</tbody>
     </table>
     <h1>📥 Leads: guiden och nyhetsbrevet</h1>
     <p style="color:#94a3b8;font-size:0.88rem;margin:0;">Alla som fyllt i mejl på /guide. Nyast först. Du får även ett mejl varje gång någon laddar ner.</p>

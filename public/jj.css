@@ -246,12 +246,51 @@ body.jj {
 .jj-steps h3 { color: var(--vit); font-size: clamp(30px, 3vw, 40px); letter-spacing: -.03em; font-weight: 850; margin: 14px 0 12px; line-height: 1; }
 .jj-steps p { color: #cfd3dd; font-size: 17px; margin: 0; }
 .jj-dark .jj-sec-head p:not(.jj-eyebrow) { color: #cfd3dd; }
-.jj-offer { display: grid; grid-template-columns: .8fr 1.2fr; gap: 32px; align-items: center; margin-top: clamp(40px, 5vw, 64px); padding: 32px 36px; border: 2px solid rgba(255,255,255,.85); }
-.jj-offer-name { color: var(--vit); font-weight: 850; font-size: 22px; letter-spacing: -.01em; margin: 0; }
-.jj-offer .jj-price { margin: 12px 0 0 !important; }
-.jj-offer ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 28px; }
+.jj-gain { margin-top: clamp(40px, 5vw, 64px); }
+.jj-gain h3 { color: var(--vit); font-size: 24px; font-weight: 850; letter-spacing: -.02em; margin: 0 0 18px; }
+.jj-gain ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 40px; }
+.jj-gain li { color: #cfd3dd; font-size: 18px; padding-left: 30px; position: relative; }
+.jj-gain li strong { color: var(--vit); }
+.jj-offer { margin-top: clamp(36px, 4vw, 52px); border: 2px solid rgba(255,255,255,.85); }
+.jj-offer summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding: 26px 32px; }
+.jj-offer summary::-webkit-details-marker { display: none; }
+.jj-offer summary:hover .jj-arrow { transform: translateX(4px); }
+.jj-offer-name { color: var(--vit); font-weight: 850; font-size: 26px; letter-spacing: -.02em; margin: 0; }
+.jj-offer-open { color: var(--vit); font-weight: 700; font-size: 17px; border-bottom: 2px solid #ff6a52; padding-bottom: 2px; }
+.jj-offer[open] .jj-offer-open { visibility: hidden; }
+.jj-offer-body { display: grid; grid-template-columns: 1.1fr .9fr; gap: 36px; padding: 0 32px 32px; }
+.jj-offer-intro { color: #ff8a76; font-weight: 800; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; margin: 0; }
+.jj-offer .jj-price { margin: 14px 0 8px !important; }
+.jj-offer-after { color: #cfd3dd; font-size: 16px; margin: 0 0 22px; }
+.jj-offer-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.jj-offer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
 .jj-offer li { color: var(--vit); font-size: 17px; padding-left: 28px; position: relative; }
-.jj-offer li::before { content: ""; position: absolute; left: 2px; top: 7px; width: 14px; height: 7px; border-left: 3px solid #ff6a52; border-bottom: 3px solid #ff6a52; transform: rotate(-45deg); }
+.jj-offer li::before, .jj-gain li::before { content: ""; position: absolute; left: 2px; top: 7px; width: 14px; height: 7px; border-left: 3px solid #ff6a52; border-bottom: 3px solid #ff6a52; transform: rotate(-45deg); }
+.jj-dark .jj-btn-ghost { color: var(--vit) !important; border-color: var(--vit); background: transparent; }
+.jj-dark .jj-btn-ghost:hover { background: var(--vit); color: var(--blak) !important; }
+
+/* Erbjudanden per ben */
+.jj-tracks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; border-top: 2px solid var(--blak); padding-top: 32px; }
+.jj-track h3 { font-size: clamp(30px, 3vw, 40px); line-height: 1; letter-spacing: -.03em; font-weight: 850; margin: 10px 0 6px; }
+.jj-track .jj-leg-num { margin: 0; }
+.jj-track-claim { color: var(--blak-2); margin: 0 0 20px; font-size: 17px; }
+.jj-pkgs { display: grid; gap: 16px; }
+.jj-pkg { background: var(--vit); border: 1px solid rgba(21,32,58,.18); padding: 22px 22px 20px; display: flex; flex-direction: column; }
+.jj-pkg-feat { border: 2px solid var(--blak); }
+.jj-pkg h4 { font-size: 19px; font-weight: 800; margin: 0; letter-spacing: -.01em; }
+.jj-pkg-pris { font-size: 26px; font-weight: 850; letter-spacing: -.02em; margin: 4px 0 8px; color: var(--blak); }
+.jj-pkg p { margin: 0 0 12px; color: var(--blak-2); font-size: 16px; }
+.jj-pkg ul { list-style: none; padding: 0; margin: 0 0 18px; }
+.jj-pkg li { font-size: 15px; padding: 6px 0 6px 22px; border-top: 1px solid rgba(21,32,58,.1); position: relative; }
+.jj-pkg li::before { content: ""; position: absolute; left: 2px; top: 12px; width: 10px; height: 5px; border-left: 2px solid var(--penna); border-bottom: 2px solid var(--penna); transform: rotate(-45deg); }
+.jj-pkg-foot { margin-top: auto; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.jj-pricenote { margin: 24px 0 0; color: var(--blak-3); font-size: 15px; }
+.jj-typ { border: 0; padding: 0; margin: 0; display: flex; gap: 10px 22px; flex-wrap: wrap; }
+.jj-typ legend { font-weight: 700; font-size: 15px; color: var(--vit); margin-bottom: 8px; padding: 0; }
+.jj-typ label { color: var(--vit); font-size: 16px; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.jj-typ input { accent-color: #ff6a52; width: 18px; height: 18px; }
+#boka .jj-boka { margin-top: 0; padding-top: 0; border-top: 0; }
+#boka .jj-h2 { color: var(--vit); font-size: clamp(32px, 3.4vw, 48px); margin-bottom: 18px; }
 
 /* Byggt hos oss */
 .jj-built { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid var(--blak); }
@@ -284,6 +323,7 @@ body.jj {
 
 /* ── Responsivt ──────────────────────────────────── */
 @media (max-width: 1020px) {
+  .jj-tracks { grid-template-columns: 1fr 1fr; }
   .jj-links { display: none; }
   .jj-burger { display: block; }
   .jj-nav-cta-mob { display: inline-flex !important; margin-left: auto; margin-right: 4px; }
@@ -306,6 +346,10 @@ body.jj {
   .jj-leg, .jj-leg + .jj-leg { padding: 28px 0 32px; border-right: 0; border-bottom: 1px solid var(--linje); }
   .jj-cos { grid-template-columns: 1fr; }
   .jj-entries { grid-template-columns: 1fr; gap: 14px; }
+  .jj-tracks, .jj-gain ul, .jj-offer-body { grid-template-columns: 1fr; }
+  .jj-tracks { gap: 44px; }
+  .jj-offer summary { padding: 22px 20px; }
+  .jj-offer-body { padding: 0 20px 24px; gap: 24px; }
   .jj-contrast, .jj-steps, .jj-offer { grid-template-columns: 1fr; }
   .jj-contrast > div, .jj-contrast > div + div { padding: 24px 0 8px; border-left: 0; }
   .jj-steps li, .jj-steps li + li { padding: 24px 0; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.16); }
