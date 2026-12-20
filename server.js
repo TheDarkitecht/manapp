@@ -680,6 +680,7 @@ app.get('/sitemap.xml', (req, res) => {
   // Bara publika sidor UTAN noindex hör hemma i den här listan.
   const urls = [
     { loc: 'https://joakimjaksen.se/',                  changefreq: 'weekly',  priority: '1.0', images: ['https://joakimjaksen.se/joakim-jaksen-saljcoach.jpg'] },
+    { loc: 'https://joakimjaksen.se/ai-start',          changefreq: 'monthly', priority: '0.9', images: ['https://joakimjaksen.se/joakim-jaksen-portratt-1000.webp'] },
     { loc: 'https://joakimjaksen.se/foretag',           changefreq: 'monthly', priority: '0.9', images: ['https://joakimjaksen.se/joakim-jaksen-foretag.jpg', 'https://joakimjaksen.se/joakim-jaksen-foretagsutbildning.jpg'] },
     { loc: 'https://joakimjaksen.se/priser',            changefreq: 'monthly', priority: '0.9' },
     { loc: 'https://joakimjaksen.se/video',             changefreq: 'monthly', priority: '0.7', video: true },
@@ -1277,6 +1278,19 @@ app.get('/', (req, res) => {
   });
 });
 
+// ── Landningssida för AI-start ───────────────────────────────────────────────
+app.get('/ai-start', (req, res) => {
+  res.set('Cache-Control', 'private, no-store');
+  res.render('ai-start', {
+    csrfToken: generateCsrfToken(req),
+    genomgang: ['ok', 'fel', 'rate', 'session'].includes(req.query.genomgang) ? req.query.genomgang : null,
+    paketer: PAKET,
+    valtPaket: PAKET[req.query.paket] ? req.query.paket : 'ai-start',
+    valdTyp: req.query.typ === 'kop' ? 'kop' : 'mote',
+    retur: '/ai-start',
+  });
+});
+
 // ── Formulären på startsidan: egna gränser och CSRF som skickar tillbaka ─────
 // till formuläret med ett meddelande i stället för en 403-sida, så att inget lead tappas.
 const startLimiter = (param, max) => rateLimit({
@@ -1311,9 +1325,10 @@ app.post('/genomgang', genomgangLimiter, csrfTillbaka('genomgang', 'boka'), (req
   const namn = f('namn').slice(0, 100), foretag = f('foretag').slice(0, 120);
   const email = f('email').toLowerCase().slice(0, 200), telefon = f('telefon').slice(0, 40), saljare = f('saljare').slice(0, 30);
   const behov = f('behov').slice(0, 600);
+  const ret = ['/', '/ai-start'].includes(f('retur')) ? f('retur') : '/';
   const paket = PAKET[f('paket')] ? f('paket') : 'genomgang';
   const typ = f('typ') === 'kop' && paket !== 'genomgang' ? 'kop' : 'mote';
-  if (!namn || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.redirect(`/?genomgang=fel&paket=${paket}&typ=${typ}#boka`);
+  if (!namn || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.redirect(`${ret}?genomgang=fel&paket=${paket}&typ=${typ}#boka`);
   try { saveGenomgang({ namn, foretag, email, telefon, saljare, behov, paket, typ, ip: req.ip }); }
   catch (e) { console.error('saveGenomgang error:', e.message); }
   const esc = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1325,7 +1340,7 @@ app.post('/genomgang', genomgangLimiter, csrfTillbaka('genomgang', 'boka'), (req
      <p>Meddelande: ${esc(behov) || 'ej angivet'}</p>
      <p>Svara inom en arbetsdag, det är utlovat på sajten.</p>`
   ).catch(err => console.error('genomgang notify error:', err.message));
-  res.redirect('/?genomgang=ok#boka');
+  res.redirect(`${ret}?genomgang=ok#boka`);
 });
 
 // ── Nyhetsbrev (startsidan) ───────────────────────────────────────────────────

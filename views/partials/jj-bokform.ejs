@@ -1,0 +1,36 @@
+          <form class="jj-bokform" method="POST" action="/genomgang" novalidate>
+            <% if (genomgang === 'ok') { %>
+              <p class="jj-msg jj-msg-ok" role="status">Tack. Jag hör av mig inom en arbetsdag. Gäller det en beställning skickar jag bekräftelse och faktura.</p>
+            <% } else { %>
+            <% if (genomgang === 'fel') { %>
+              <p class="jj-msg jj-msg-err" role="alert">Fyll i namn och en giltig e-postadress.</p>
+            <% } else if (genomgang === 'rate') { %>
+              <p class="jj-msg jj-msg-err" role="alert">För många försök just nu. Vänta en stund och försök igen.</p>
+            <% } else if (genomgang === 'session') { %>
+              <p class="jj-msg jj-msg-err" role="alert">Sidan hade varit öppen länge. Fyll i formuläret igen, så går det fram.</p>
+            <% } %>
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+            <input type="hidden" name="retur" value="<%= typeof retur !== 'undefined' ? retur : '/' %>" />
+            <div class="jj-hp" aria-hidden="true"><label>Webbplats <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+            <fieldset class="jj-field jj-field-wide jj-typ">
+              <legend>Vad vill du göra?</legend>
+              <label><input type="radio" name="typ" value="mote" <%= valdTyp === 'mote' ? 'checked' : '' %> /> Boka ett möte</label>
+              <label><input type="radio" name="typ" value="kop" <%= valdTyp === 'kop' ? 'checked' : '' %> /> Beställa direkt, mot faktura</label>
+            </fieldset>
+            <label class="jj-field jj-field-wide"><span>Det gäller</span>
+              <select name="paket" id="jjPaket">
+                <% Object.keys(paketer).forEach(function (k) { %><option value="<%= k %>" <%= valtPaket === k ? 'selected' : '' %>><%= paketer[k].namn %><%= paketer[k].pris === 'offert' || paketer[k].pris === '0 kr' ? '' : ', ' + paketer[k].pris %></option><% }) %>
+              </select>
+            </label>
+            <label class="jj-field"><span>Namn</span><input type="text" name="namn" required autocomplete="name" maxlength="100" /></label>
+            <label class="jj-field"><span>Företag <small>valfritt</small></span><input type="text" name="foretag" autocomplete="organization" maxlength="120" /></label>
+            <label class="jj-field"><span>E-post</span><input type="email" name="email" required autocomplete="email" maxlength="200" /></label>
+            <label class="jj-field"><span>Telefon <small>valfritt</small></span><input type="tel" name="telefon" autocomplete="tel" maxlength="40" /></label>
+            <label class="jj-field"><span>Antal anställda <small>valfritt</small></span>
+              <select name="saljare"><option value="">Välj</option><option>1 till 4</option><option>5 till 9</option><option>10 till 24</option><option>25 till 50</option><option>Fler än 50</option></select>
+            </label>
+            <label class="jj-field jj-field-wide"><span>Berätta kort om ditt läge <small>valfritt</small></span><textarea name="behov" maxlength="600" rows="3"></textarea></label>
+            <button type="submit" class="jj-btn jj-field-wide">Skicka <span class="jj-arrow" aria-hidden="true">→</span></button>
+            <p class="jj-formnote">Uppgifterna används bara för att kontakta dig om det du skickar och läggs inte till något nyhetsbrev. <a href="/integritetspolicy">Integritetspolicy</a></p>
+            <% } %>
+          </form>

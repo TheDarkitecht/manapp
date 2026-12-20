@@ -62,33 +62,7 @@
     <div class="jj-ref">Du är inbjuden av <strong><%= referrerName %></strong>. Säljutbildningens två första block är gratis.</div>
   <% } %>
 
-  <header class="jj-nav" id="jjNav">
-    <div class="jj-wrap jj-nav-in">
-      <a href="/" class="jj-logo" aria-label="Joakim Jaksen, startsida">
-        <img src="/logo-jj-ink.webp" alt="Joakim Jaksen" width="101" height="46" />
-      </a>
-      <nav class="jj-links" aria-label="Huvudmeny">
-        <a href="#salj">Sälj</a>
-        <a href="#entreprenorskap">Entreprenörskap</a>
-        <a href="#ai">AI</a>
-        <a href="#om">Om mig</a>
-        <a href="/login" class="jj-login">Logga in</a>
-        <a href="#foretag" class="jj-btn jj-btn-sm">För företag</a>
-      </nav>
-      <a href="#foretag" class="jj-btn jj-btn-sm jj-nav-cta-mob">För företag</a>
-      <button class="jj-burger" id="jjBurger" type="button" aria-label="Öppna meny" aria-expanded="false" aria-controls="jjMobmenu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-    <div class="jj-mobmenu" id="jjMobmenu">
-      <a href="#salj">Sälj</a>
-      <a href="#entreprenorskap">Entreprenörskap</a>
-      <a href="#ai">AI</a>
-      <a href="#foretag">För företag</a>
-      <a href="#om">Om mig</a>
-      <a href="/login">Logga in</a>
-    </div>
-  </header>
+  <%- include('partials/jj-header', { h: '' }) %>
 
   <main id="innehall">
 
@@ -106,7 +80,7 @@
             </div>
           </div>
           <figure class="jj-portrait">
-            <img src="/joakim-jaksen-saljexpert-1000.webp" srcset="/joakim-jaksen-saljexpert-600.webp 600w, /joakim-jaksen-saljexpert-1000.webp 1000w" sizes="(max-width: 820px) 90vw, 440px" alt="Joakim Jaksen framför en tegelvägg i Uppsala" width="1000" height="1334" fetchpriority="high" />
+            <img src="/joakim-jaksen-portratt-1000.webp" srcset="/joakim-jaksen-portratt-600.webp 600w, /joakim-jaksen-portratt-1000.webp 1000w" sizes="(max-width: 820px) 90vw, 440px" alt="Joakim Jaksen i kavaj på en gata i Uppsala" width="1000" height="1250" fetchpriority="high" />
             <figcaption>Joakim Jaksen<small>Entreprenör, Uppsala</small></figcaption>
           </figure>
         </div>
@@ -199,6 +173,7 @@
                 <a href="/?paket=ai-start&amp;typ=kop#boka" data-paket="ai-start" data-typ="kop" class="jj-btn">Köp AI-start <span class="jj-arrow" aria-hidden="true">→</span></a>
                 <a href="/?paket=genomgang&amp;typ=mote#boka" data-paket="genomgang" data-typ="mote" class="jj-btn jj-btn-ghost">Boka kostnadsfri genomgång</a>
               </div>
+              <p class="jj-offer-more"><a href="/ai-start">Läs allt om AI-start: exempel, tidsplan och vanliga frågor →</a></p>
             </div>
           </div>
         </details>
@@ -273,7 +248,7 @@
                 <p class="jj-pkg-pris">29&nbsp;000&nbsp;kr</p>
                 <p>Kartläggning, tre AI-assistenter, utbildning och uppföljning. Introduktionspris för de 5 första.</p>
                 <ul><li>Fast pris, inga timmar</li><li>Kan delas på 3 fakturor</li><li>Uppföljning efter 30 dagar</li></ul>
-                <div class="jj-pkg-foot"><a href="#ai-start" class="jj-btn jj-btn-sm" data-open="ai-start">Se vad som ingår <span class="jj-arrow" aria-hidden="true">→</span></a><a href="/?paket=genomgang&amp;typ=mote#boka" data-paket="genomgang" data-typ="mote" class="jj-textlink">Boka möte</a></div>
+                <div class="jj-pkg-foot"><a href="/ai-start" class="jj-btn jj-btn-sm">Se vad som ingår <span class="jj-arrow" aria-hidden="true">→</span></a><a href="/?paket=genomgang&amp;typ=mote#boka" data-paket="genomgang" data-typ="mote" class="jj-textlink">Boka möte</a></div>
               </div>
             </div>
           </div>
@@ -316,7 +291,7 @@
         <div class="jj-cos">
           <div class="jj-co jj-reveal">
             <div class="jj-co-top"><h3>AI-start</h3><span class="jj-co-fas">29&nbsp;000&nbsp;kr</span></div>
-            <p>Vi kartlägger er verksamhet och bygger tre AI-assistenter för just er. <a href="#ai-start" data-open="ai-start">Se vad som ingår</a></p>
+            <p>Vi kartlägger er verksamhet och bygger tre AI-assistenter för just er. <a href="/ai-start">Se vad som ingår</a></p>
           </div>
           <div class="jj-co jj-reveal">
             <div class="jj-co-top"><h3>Workshop</h3><span class="jj-co-fas">Halvdag</span></div>
@@ -345,41 +320,7 @@
             <p>Vill du prata först bokar du ett möte. Den första genomgången på 30 minuter kostar ingenting. Vet du redan vad du vill ha beställer du direkt, så skickar jag bekräftelse och faktura.</p>
             <p class="jj-why"><strong>Svar inom en arbetsdag.</strong> Det är jag som svarar, inte en kundtjänst.</p>
           </div>
-          <form class="jj-bokform" method="POST" action="/genomgang" novalidate>
-            <% if (genomgang === 'ok') { %>
-              <p class="jj-msg jj-msg-ok" role="status">Tack. Jag hör av mig inom en arbetsdag. Gäller det en beställning skickar jag bekräftelse och faktura.</p>
-            <% } else { %>
-            <% if (genomgang === 'fel') { %>
-              <p class="jj-msg jj-msg-err" role="alert">Fyll i namn och en giltig e-postadress.</p>
-            <% } else if (genomgang === 'rate') { %>
-              <p class="jj-msg jj-msg-err" role="alert">För många försök just nu. Vänta en stund och försök igen.</p>
-            <% } else if (genomgang === 'session') { %>
-              <p class="jj-msg jj-msg-err" role="alert">Sidan hade varit öppen länge. Fyll i formuläret igen, så går det fram.</p>
-            <% } %>
-            <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
-            <div class="jj-hp" aria-hidden="true"><label>Webbplats <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
-            <fieldset class="jj-field jj-field-wide jj-typ">
-              <legend>Vad vill du göra?</legend>
-              <label><input type="radio" name="typ" value="mote" <%= valdTyp === 'mote' ? 'checked' : '' %> /> Boka ett möte</label>
-              <label><input type="radio" name="typ" value="kop" <%= valdTyp === 'kop' ? 'checked' : '' %> /> Beställa direkt, mot faktura</label>
-            </fieldset>
-            <label class="jj-field jj-field-wide"><span>Det gäller</span>
-              <select name="paket" id="jjPaket">
-                <% Object.keys(paketer).forEach(function (k) { %><option value="<%= k %>" <%= valtPaket === k ? 'selected' : '' %>><%= paketer[k].namn %><%= paketer[k].pris === 'offert' || paketer[k].pris === '0 kr' ? '' : ', ' + paketer[k].pris %></option><% }) %>
-              </select>
-            </label>
-            <label class="jj-field"><span>Namn</span><input type="text" name="namn" required autocomplete="name" maxlength="100" /></label>
-            <label class="jj-field"><span>Företag <small>valfritt</small></span><input type="text" name="foretag" autocomplete="organization" maxlength="120" /></label>
-            <label class="jj-field"><span>E-post</span><input type="email" name="email" required autocomplete="email" maxlength="200" /></label>
-            <label class="jj-field"><span>Telefon <small>valfritt</small></span><input type="tel" name="telefon" autocomplete="tel" maxlength="40" /></label>
-            <label class="jj-field"><span>Antal anställda <small>valfritt</small></span>
-              <select name="saljare"><option value="">Välj</option><option>1 till 4</option><option>5 till 9</option><option>10 till 24</option><option>25 till 50</option><option>Fler än 50</option></select>
-            </label>
-            <label class="jj-field jj-field-wide"><span>Berätta kort om ditt läge <small>valfritt</small></span><textarea name="behov" maxlength="600" rows="3"></textarea></label>
-            <button type="submit" class="jj-btn jj-field-wide">Skicka <span class="jj-arrow" aria-hidden="true">→</span></button>
-            <p class="jj-formnote">Uppgifterna används bara för att kontakta dig om det du skickar och läggs inte till något nyhetsbrev. <a href="/integritetspolicy">Integritetspolicy</a></p>
-            <% } %>
-          </form>
+<%- include('partials/jj-bokform') %>
         </div>
       </div>
     </section>
@@ -452,96 +393,6 @@
 
   </main>
 
-  <footer class="jj-foot">
-    <div class="jj-wrap">
-      <div class="jj-foot-grid">
-        <div>
-          <img src="/logo-jj-white.webp" alt="Joakim Jaksen" width="114" height="52" loading="lazy" />
-          <p>Sälj. Entreprenörskap. AI.<br>Uppsala</p>
-        </div>
-        <div>
-          <p class="jj-foot-h">Utbildning</p>
-          <ul>
-            <li><a href="/register">Säljutbildningen</a></li>
-            <li><a href="/priser">Priser</a></li>
-            <li><a href="/guide">Invändningsguiden</a></li>
-            <li><a href="/video">Filmen</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="jj-foot-h">Företag</p>
-          <ul>
-            <li><a href="#aktuellt">AI-start</a></li>
-            <li><a href="#boka">Boka genomgång</a></li>
-            <li><a href="#nyhetsbrev">Nyhetsbrev</a></li>
-            <li><a href="https://www.linkedin.com/in/joakimjaksen/" rel="me noopener">LinkedIn</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="jj-foot-h">Konto</p>
-          <ul>
-            <li><a href="/login">Logga in</a></li>
-            <li><a href="/register">Skapa konto</a></li>
-            <li><a href="/terms">Användarvillkor</a></li>
-            <li><a href="/integritetspolicy">Integritetspolicy</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="jj-foot-bottom">
-        <span>© <%= new Date().getFullYear() %> Joakim Jaksen / Brilliant Values Global AB. Sajten använder bara nödvändiga cookies.</span>
-        <span>
-          <a href="https://www.youtube.com/@Joakim.Jaksen" rel="me noopener">YouTube</a> ·
-          <a href="https://www.tiktok.com/@joakimjaksen" rel="me noopener">TikTok</a> ·
-          <a href="https://www.instagram.com/joakimjaksen" rel="me noopener">Instagram</a>
-        </span>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    // Paketknappar: välj paket och köp/möte i formuläret utan omladdning
-    document.querySelectorAll('[data-paket]').forEach(function (a) {
-      a.addEventListener('click', function (e) {
-        var sel = document.getElementById('jjPaket'); if (!sel) return;
-        e.preventDefault();
-        sel.value = a.dataset.paket;
-        var r = document.querySelector('input[name="typ"][value="' + a.dataset.typ + '"]'); if (r) r.checked = true;
-        document.getElementById('boka').scrollIntoView({ behavior: 'smooth' });
-        history.replaceState(null, '', '#boka');
-      });
-    });
-    document.querySelectorAll('[data-open]').forEach(function (a) {
-      a.addEventListener('click', function () { var d = document.getElementById(a.dataset.open); if (d) d.open = true; });
-    });
-    if (location.hash === '#ai-start') { var d0 = document.getElementById('ai-start'); if (d0) d0.open = true; }
-    (function () {
-      if (new URLSearchParams(location.search).get('deleted') === '1') {
-        var t = document.getElementById('jjToast');
-        t.style.display = 'flex';
-        setTimeout(function () { t.style.display = 'none'; }, 6000);
-      }
-      var nav = document.getElementById('jjNav');
-      window.addEventListener('scroll', function () { nav.classList.toggle('is-scrolled', window.scrollY > 10); }, { passive: true });
-
-      var burger = document.getElementById('jjBurger'), menu = document.getElementById('jjMobmenu');
-      function setMenu(open) {
-        menu.classList.toggle('is-open', open);
-        burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-        burger.setAttribute('aria-label', open ? 'Stäng meny' : 'Öppna meny');
-      }
-      burger.addEventListener('click', function () { setMenu(!menu.classList.contains('is-open')); });
-      menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
-
-      if ('IntersectionObserver' in window) {
-        var io = new IntersectionObserver(function (es) {
-          es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-        document.querySelectorAll('.jj-reveal').forEach(function (el) { io.observe(el); });
-      } else {
-        document.querySelectorAll('.jj-reveal').forEach(function (el) { el.classList.add('is-in'); });
-      }
-
-    })();
-  </script>
+  <%- include('partials/jj-footer', { h: '' }) %>
 </body>
 </html>
