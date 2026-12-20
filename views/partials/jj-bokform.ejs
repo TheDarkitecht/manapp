@@ -19,7 +19,7 @@
             </fieldset>
             <label class="jj-field jj-field-wide"><span>Det gäller</span>
               <select name="paket" id="jjPaket">
-                <% Object.keys(paketer).forEach(function (k) { %><option value="<%= k %>" <%= valtPaket === k ? 'selected' : '' %>><%= paketer[k].namn %><%= paketer[k].pris === 'offert' || paketer[k].pris === '0 kr' ? '' : ', ' + paketer[k].pris %></option><% }) %>
+                <% Object.keys(paketer).forEach(function (k) { %><option value="<%= k %>" <%= valtPaket === k ? 'selected' : '' %>><%= paketer[k].namn %><%= paketer[k].pris === 'offert' || paketer[k].pris === '0 kr' || (k === 'ai-start' && typeof retur === 'undefined') ? '' : ', ' + paketer[k].pris %></option><% }) %>
               </select>
             </label>
             <label class="jj-field"><span>Namn</span><input type="text" name="namn" required autocomplete="name" maxlength="100" /></label>

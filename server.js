@@ -1308,7 +1308,7 @@ const csrfTillbaka = (param, ankare) => (req, res, next) => {
 // Paketen på startsidan. "Köp" = beställning mot faktura (ingen kortbetalning än).
 const PAKET = {
   'genomgang':    { namn: 'Kostnadsfri genomgång, 30 min', pris: '0 kr' },
-  'ai-start':     { namn: 'AI-start', pris: '29 000 kr exkl. moms (introduktionspris)' },
+  'ai-start':     { namn: 'AI-start', pris: '29 000 kr exkl. moms' },
   'ai-verkstad':  { namn: 'AI-verkstad 1:1, 2 timmar', pris: '3 995 kr exkl. moms' },
   'saljcoach':    { namn: 'Säljcoachning 1:1, 60 min', pris: '1 995 kr exkl. moms' },
   'bollplank':    { namn: 'Bollplank 1:1, 60 min', pris: '1 995 kr exkl. moms' },
