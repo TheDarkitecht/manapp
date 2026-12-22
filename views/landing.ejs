@@ -67,56 +67,66 @@
   <main id="innehall">
 
     <!-- ══ 1 HERO ════════════════════════════════════════════════════ -->
-    <section class="jj-hero">
+    <section class="jj-x-hero">
       <div class="jj-wrap">
-        <div class="jj-hero-grid">
-          <div>
-            <p class="jj-kicker"><b>Sälj.</b><b>Entreprenörskap.</b><b><i>AI.</i></b></p>
-            <h1 class="jj-h1">Jag säljer. Jag bygger. Jag delar <span class="jj-mark">med mig.<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20 C 60 9, 140 7, 296 13 M 22 26 C 110 18, 200 17, 270 21"/></svg></span></h1>
-            <p class="jj-lead">Över 20 år inom försäljning. 13 år som entreprenör. I dag bygger och använder vi AI-system i våra egna företag. Här delar jag med mig av det som fungerar i praktiken.</p>
+        <div class="jj-x-grid">
+          <div class="jj-x-text">
+            <p class="jj-x-kicker">Sälj <i>/</i> Entreprenörskap <i>/</i> AI</p>
+            <h1 class="jj-x-h1"><b>Jag säljer.</b> <b>Jag bygger.</b> <b>Jag delar</b> <b class="jj-x-red">med mig.</b></h1>
+            <p class="jj-x-lead">Över 20 år inom försäljning. 13 år som entreprenör. I dag bygger och använder vi AI-system i våra egna företag. Här delar jag med mig av det som fungerar i praktiken.</p>
             <div class="jj-ctas">
-              <a href="#erbjudanden" class="jj-btn">Utforska erbjudandena <span class="jj-arrow" aria-hidden="true">→</span></a>
-              <a href="#foretag" class="jj-btn jj-btn-ghost">För företag <span class="jj-arrow" aria-hidden="true">→</span></a>
+              <a href="#erbjudanden" class="jj-btn jj-btn-red">Utforska erbjudandena <span class="jj-arrow" aria-hidden="true">→</span></a>
+              <a href="#foretag" class="jj-btn jj-btn-line">För företag <span class="jj-arrow" aria-hidden="true">→</span></a>
             </div>
           </div>
-          <figure class="jj-portrait">
-            <img src="/joakim-jaksen-portratt-1000.webp" srcset="/joakim-jaksen-portratt-600.webp 600w, /joakim-jaksen-portratt-1000.webp 1000w" sizes="(max-width: 820px) 90vw, 440px" alt="Joakim Jaksen i kavaj på en gata i Uppsala" width="1000" height="1250" fetchpriority="high" />
+          <figure class="jj-x-photo">
+            <img src="/joakim-jaksen-portratt-1000.webp" srcset="/joakim-jaksen-portratt-600.webp 600w, /joakim-jaksen-portratt-1000.webp 1000w" sizes="(max-width: 820px) 100vw, 520px" alt="Joakim Jaksen i kavaj på en gata i Uppsala" width="1000" height="1250" fetchpriority="high" />
             <figcaption>Joakim Jaksen<small>Entreprenör, Uppsala</small></figcaption>
           </figure>
         </div>
-        <div class="jj-facts">
-          <div class="jj-fact"><strong>20+</strong><span>år inom försäljning, som säljare, chef och ägare</span></div>
-          <div class="jj-fact"><strong>13</strong><span>år som entreprenör, med anställda sedan 2013</span></div>
-          <div class="jj-fact"><strong>10+</strong><span>AI-system byggda i våra egna företag</span></div>
-          <div class="jj-fact"><strong>5+</strong><span>verksamheter som jag driver i dag, med kompanjoner</span></div>
+      </div>
+      <div class="jj-x-stats">
+        <div class="jj-wrap jj-x-stats-row">
+          <div><strong>20+</strong><span>år inom försäljning, som säljare, chef och ägare</span></div>
+          <div><strong>13</strong><span>år som entreprenör, med anställda sedan 2013</span></div>
+          <div><strong>10+</strong><span>AI-system byggda i våra egna företag</span></div>
+          <div><strong>5+</strong><span>verksamheter som jag driver i dag, med kompanjoner</span></div>
         </div>
       </div>
     </section>
 
     <!-- ══ 2 TRE BEN ═════════════════════════════════════════════════ -->
-    <section class="jj-sec jj-sec-line jj-sec-tight" id="ben">
-      <div class="jj-wrap">
-        <div class="jj-entries">
-          <a class="jj-entry jj-reveal" id="salj" href="#erbjudanden">
-            <span class="jj-leg-num">01</span>
-            <h2>Sälj</h2>
-            <p>Skapa fler och bättre affärer. Teknik, struktur och mindset från tusentals riktiga samtal.</p>
-            <span class="jj-entry-go">Se erbjudanden <span class="jj-arrow" aria-hidden="true">→</span></span>
-          </a>
-          <a class="jj-entry jj-reveal" id="entreprenorskap" href="#erbjudanden">
-            <span class="jj-leg-num">02</span>
-            <h2>Entreprenörskap</h2>
-            <p>Bygg och utveckla företag. Att anställa, leda och få det att gå runt, med siffror och misstag öppet redovisade.</p>
-            <span class="jj-entry-go">Se erbjudanden <span class="jj-arrow" aria-hidden="true">→</span></span>
-          </a>
-          <a class="jj-entry jj-reveal" id="ai" href="#aktuellt">
-            <span class="jj-leg-num">03</span>
-            <h2>AI</h2>
-            <p>Använd, bygg och kommersialisera. AI i ett riktigt företag, inte i en demo.</p>
-            <span class="jj-entry-go">Aktuell satsning <span class="jj-arrow" aria-hidden="true">→</span></span>
-          </a>
-        </div>
-      </div>
+    <section class="jj-panels" id="ben" aria-label="Tre ben">
+      <a class="jj-panel" id="salj" href="#erbjudanden">
+        <img src="/jj-panel-salj.webp" alt="Joakim räknar på en säljkalkyl vid whiteboarden" width="800" height="1000" loading="lazy" />
+        <span class="jj-panel-num">01</span>
+        <span class="jj-panel-body">
+          <span class="jj-panel-title">Sälj</span>
+          <span class="jj-panel-tag">skapar affärer</span>
+          <span class="jj-panel-text">Teknik, struktur och mindset från tusentals riktiga samtal.</span>
+          <span class="jj-panel-go">Se erbjudanden <span class="jj-arrow" aria-hidden="true">→</span></span>
+        </span>
+      </a>
+      <a class="jj-panel" id="entreprenorskap" href="#erbjudanden">
+        <img src="/jj-panel-entreprenorskap.webp" alt="Joakim Jaksen i kostym på en gata i Uppsala" width="800" height="1000" loading="lazy" />
+        <span class="jj-panel-num">02</span>
+        <span class="jj-panel-body">
+          <span class="jj-panel-title">Entreprenörskap</span>
+          <span class="jj-panel-tag">bygger företag</span>
+          <span class="jj-panel-text">Anställa, leda och få det att gå runt, med siffror och misstag öppet redovisade.</span>
+          <span class="jj-panel-go">Se erbjudanden <span class="jj-arrow" aria-hidden="true">→</span></span>
+        </span>
+      </a>
+      <a class="jj-panel" id="ai" href="#aktuellt">
+        <img src="/jj-panel-ai.webp" alt="Joakim förklarar hur ett AI-system byggs upp" width="800" height="1000" loading="lazy" />
+        <span class="jj-panel-num">03</span>
+        <span class="jj-panel-body">
+          <span class="jj-panel-title">AI</span>
+          <span class="jj-panel-tag">får jobbet gjort</span>
+          <span class="jj-panel-text">AI i ett riktigt företag, inte i en demo. Använd, bygg och kommersialisera.</span>
+          <span class="jj-panel-go">Aktuell satsning <span class="jj-arrow" aria-hidden="true">→</span></span>
+        </span>
+      </a>
     </section>
 
     <!-- ══ 3 AKTUELL SATSNING: AI ════════════════════════════════════ -->
