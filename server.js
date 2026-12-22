@@ -1270,8 +1270,9 @@ app.get('/', (req, res) => {
     blocks: salesBlocks,
     referrerName,
     csrfToken: generateCsrfToken(req),
-    nyhetsbrev: ['ok', 'email', 'consent', 'rate', 'session'].includes(req.query.nyhetsbrev) ? req.query.nyhetsbrev : null,
-    genomgang:  ['ok', 'fel', 'rate', 'session'].includes(req.query.genomgang) ? req.query.genomgang : null,
+    nyhetsbrev: ['ok', 'email', 'consent', 'rate', 'session', 'robot'].includes(req.query.nyhetsbrev) ? req.query.nyhetsbrev : null,
+    genomgang:  ['ok', 'fel', 'rate', 'session', 'robot'].includes(req.query.genomgang) ? req.query.genomgang : null,
+    turnstileSiteKey: TURNSTILE_SITE_KEY,
     paketer: PAKET,
     valtPaket: PAKET[req.query.paket] ? req.query.paket : 'genomgang',
     valdTyp: req.query.typ === 'kop' ? 'kop' : 'mote',
@@ -1283,7 +1284,8 @@ app.get('/ai-start', (req, res) => {
   res.set('Cache-Control', 'private, no-store');
   res.render('ai-start', {
     csrfToken: generateCsrfToken(req),
-    genomgang: ['ok', 'fel', 'rate', 'session'].includes(req.query.genomgang) ? req.query.genomgang : null,
+    genomgang: ['ok', 'fel', 'rate', 'session', 'robot'].includes(req.query.genomgang) ? req.query.genomgang : null,
+    turnstileSiteKey: TURNSTILE_SITE_KEY,
     paketer: PAKET,
     valtPaket: PAKET[req.query.paket] ? req.query.paket : 'ai-start',
     valdTyp: req.query.typ === 'kop' ? 'kop' : 'mote',
@@ -1305,6 +1307,26 @@ const csrfTillbaka = (param, ankare) => (req, res, next) => {
   next();
 };
 
+// Turnstile på startsidans formulär (spamskydd). Kontrolleras bara när
+// TURNSTILE_SECRET_KEY finns. Svarar Cloudflare inte släpps formuläret igenom,
+// eftersom honungsfällan och gränserna ändå gäller och ett tappat lead kostar mer.
+const turnstileTillbaka = (param, ankare) => async (req, res, next) => {
+  const secret = process.env['TURNSTILE_SECRET_KEY'];
+  if (!secret) return next();
+  const ret = ['/', '/ai-start'].includes(String(req.body?.retur || '')) ? req.body.retur : '/';
+  const token = String(req.body?.['cf-turnstile-response'] || '');
+  if (!token) return res.redirect(`${ret}?${param}=robot#${ankare}`);
+  try {
+    const r = await fetchWithTimeout('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ secret, response: token, remoteip: req.ip }),
+    }, TIMEOUT.fast);
+    const out = await r.json();
+    if (!out.success) return res.redirect(`${ret}?${param}=robot#${ankare}`);
+  } catch (e) { console.error(`Turnstile ${param} error:`, e.message); }
+  next();
+};
+
 // Paketen på startsidan. "Köp" = beställning mot faktura (ingen kortbetalning än).
 const PAKET = {
   'genomgang':    { namn: 'Kostnadsfri genomgång, 30 min', pris: '0 kr' },
@@ -1319,7 +1341,7 @@ const PAKET = {
 // ── Bokning av genomgång (startsidan) ─────────────────────────────────────────
 // Sparas i tabellen genomgangar (inte i leads: ingen har samtyckt till utskick)
 // och mejlas till Joakim. Syns i /admin/leads.
-app.post('/genomgang', genomgangLimiter, csrfTillbaka('genomgang', 'boka'), (req, res) => {
+app.post('/genomgang', genomgangLimiter, csrfTillbaka('genomgang', 'boka'), turnstileTillbaka('genomgang', 'boka'), (req, res) => {
   const f = k => String(req.body[k] || '').trim();
   if (f('website')) return res.redirect('/?genomgang=ok#boka');
   const namn = f('namn').slice(0, 100), foretag = f('foretag').slice(0, 120);
@@ -1347,7 +1369,7 @@ app.post('/genomgang', genomgangLimiter, csrfTillbaka('genomgang', 'boka'), (req
 // Sparas i leads-tabellen med källan "nyhetsbrev:" plus valda ämnen, t.ex.
 // "nyhetsbrev:ai,salj". Inget mejl skickas härifrån; utskicken görs separat.
 const NYHETSBREV_AMNEN = ['ai', 'salj', 'entreprenorskap'];
-app.post('/nyhetsbrev', nyhetsbrevLimiter, csrfTillbaka('nyhetsbrev', 'nyhetsbrev'), (req, res) => {
+app.post('/nyhetsbrev', nyhetsbrevLimiter, csrfTillbaka('nyhetsbrev', 'nyhetsbrev'), turnstileTillbaka('nyhetsbrev', 'nyhetsbrev'), (req, res) => {
   const email   = String(req.body.email || '').trim().toLowerCase();
   const consent = !!req.body.consent;
   const honey   = String(req.body.company || '').trim();

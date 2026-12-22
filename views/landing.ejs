@@ -48,6 +48,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preload" href="/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/jj.css?v=<%= assetVersion %>" />
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body class="jj">
 
@@ -387,6 +388,8 @@
         <form class="jj-form jj-reveal" method="POST" action="/nyhetsbrev" novalidate>
           <% if (nyhetsbrev === 'rate') { %>
             <p class="jj-msg jj-msg-err" role="alert">För många försök just nu. Vänta en stund och försök igen.</p>
+          <% } else if (nyhetsbrev === 'robot') { %>
+            <p class="jj-msg jj-msg-err" role="alert">Vi kunde inte bekräfta att du inte är en robot. Försök igen.</p>
           <% } else if (nyhetsbrev === 'session') { %>
             <p class="jj-msg jj-msg-err" role="alert">Sidan hade varit öppen länge. Fyll i igen, så går det fram.</p>
           <% } else if (nyhetsbrev === 'ok') { %>
@@ -414,6 +417,7 @@
             </div>
           </div>
           <label class="jj-check jj-consent"><input type="checkbox" name="consent" value="1" required /> <span>Jag vill få nyhetsbrevet och har läst <a href="/integritetspolicy">integritetspolicyn</a>.</span></label>
+          <div class="cf-turnstile jj-ts" data-sitekey="<%= turnstileSiteKey %>" data-theme="light" data-size="flexible" data-language="sv"></div>
         </form>
       </div>
     </section>

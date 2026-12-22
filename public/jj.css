@@ -552,3 +552,6 @@ body.jj {
 }
 .jj-bento-tall .jj-bento-h, .jj-bento-sq .jj-bento-h { font-size: clamp(26px, 2.3vw, 34px); }
 .jj-bento-tall::after, .jj-bento-sq::after { background: linear-gradient(180deg, rgba(13,20,36,.0) 10%, rgba(13,20,36,.55) 40%, rgba(13,20,36,.96) 78%); }
+
+/* Turnstile-rutan i formulären */
+.jj-ts { margin-top: 4px; min-height: 65px; }

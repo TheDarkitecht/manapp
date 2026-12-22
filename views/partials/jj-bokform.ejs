@@ -6,6 +6,8 @@
               <p class="jj-msg jj-msg-err" role="alert">Fyll i namn och en giltig e-postadress.</p>
             <% } else if (genomgang === 'rate') { %>
               <p class="jj-msg jj-msg-err" role="alert">För många försök just nu. Vänta en stund och försök igen.</p>
+            <% } else if (genomgang === 'robot') { %>
+              <p class="jj-msg jj-msg-err" role="alert">Vi kunde inte bekräfta att du inte är en robot. Försök igen.</p>
             <% } else if (genomgang === 'session') { %>
               <p class="jj-msg jj-msg-err" role="alert">Sidan hade varit öppen länge. Fyll i formuläret igen, så går det fram.</p>
             <% } %>
@@ -30,6 +32,7 @@
               <select name="saljare"><option value="">Välj</option><option>1 till 4</option><option>5 till 9</option><option>10 till 24</option><option>25 till 50</option><option>Fler än 50</option></select>
             </label>
             <label class="jj-field jj-field-wide"><span>Berätta kort om ditt läge <small>valfritt</small></span><textarea name="behov" maxlength="600" rows="3"></textarea></label>
+            <div class="jj-field-wide"><div class="cf-turnstile jj-ts" data-sitekey="<%= turnstileSiteKey %>" data-theme="light" data-size="flexible" data-language="sv"></div></div>
             <button type="submit" class="jj-btn jj-field-wide">Skicka <span class="jj-arrow" aria-hidden="true">→</span></button>
             <p class="jj-formnote">Uppgifterna används bara för att kontakta dig om det du skickar och läggs inte till något nyhetsbrev. <a href="/integritetspolicy">Integritetspolicy</a></p>
             <% } %>
