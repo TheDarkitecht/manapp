@@ -518,3 +518,37 @@ body.jj {
 @media (max-width: 520px) { .jj-x-h1 { font-size: 13vw; } }
 .jj-x-stats-row span { max-width: 15em; font-size: 14px; }
 @media (max-width: 520px) { .jj-sbs { gap: 8px; } .jj-foot a.jj-sb { width: 38px; height: 38px; } .jj-sb svg { width: 20px; height: 20px; } }
+
+/* bildkort för företag (bento) */
+.jj-bentos { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: minmax(340px, auto); gap: 18px; }
+.jj a.jj-bento { position: relative; display: block; overflow: hidden; color: var(--vit); text-decoration: none; background: #0d1424; isolation: isolate; min-height: 380px; }
+.jj-bento-wide { grid-column: span 2; }
+.jj-bento-tall { grid-row: span 2; }
+.jj-bento img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.jj-bento-wide img { object-position: 70% 30%; }
+.jj-bento-tall img { object-position: 50% 20%; }
+.jj-bento::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(13,20,36,.05) 20%, rgba(13,20,36,.9) 100%); }
+.jj-bento-wide::after { background: linear-gradient(90deg, rgba(13,20,36,.95) 0%, rgba(13,20,36,.75) 38%, rgba(13,20,36,0) 72%); }
+.jj-bento-body { position: absolute; left: 0; bottom: 0; padding: clamp(24px, 3vw, 44px); display: flex; flex-direction: column; align-items: flex-start; max-width: 520px; }
+.jj-bento-wide .jj-bento-body { top: 0; justify-content: center; max-width: 46%; }
+.jj-bento-tag { font-size: 12px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #f0a597; margin-bottom: 12px; }
+.jj-bento-h { font-size: clamp(30px, 3vw, 46px); line-height: .95; font-weight: 900; letter-spacing: -.035em; text-transform: uppercase; }
+.jj-bento-p { font-size: 16px; line-height: 1.5; color: #d6dae3; margin: 14px 0 22px; }
+.jj-bento-btn { display: inline-flex; gap: 10px; align-items: center; font-weight: 700; font-size: 15px; padding: 13px 20px; background: var(--penna); color: var(--vit); transition: background .15s; }
+.jj-bento:hover img { transform: scale(1.04); }
+.jj-bento:hover .jj-bento-btn { background: var(--penna-mork); }
+.jj-bento:hover .jj-arrow { transform: translateX(4px); }
+@media (max-width: 980px) {
+  .jj-bentos { grid-template-columns: 1fr 1fr; }
+  .jj-bento-wide { grid-column: span 2; }
+  .jj-bento-tall { grid-row: span 1; }
+}
+@media (max-width: 640px) {
+  .jj-bentos { grid-template-columns: 1fr; }
+  .jj-bento-wide { grid-column: auto; }
+  .jj a.jj-bento { min-height: 440px; }
+  .jj-bento-wide::after { background: linear-gradient(180deg, rgba(13,20,36,.05) 25%, rgba(13,20,36,.92) 100%); }
+  .jj-bento-wide .jj-bento-body { top: auto; max-width: none; }
+}
+.jj-bento-tall .jj-bento-h, .jj-bento-sq .jj-bento-h { font-size: clamp(26px, 2.3vw, 34px); }
+.jj-bento-tall::after, .jj-bento-sq::after { background: linear-gradient(180deg, rgba(13,20,36,.0) 10%, rgba(13,20,36,.55) 40%, rgba(13,20,36,.96) 78%); }
