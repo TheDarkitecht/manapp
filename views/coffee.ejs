@@ -56,9 +56,9 @@
         <h2 class="jj-h2">Choose a time that suits you.</h2>
         <% if (coffeeUrl) { %>
           <div class="jj-coffee-frame">
-            <iframe src="<%= coffeeUrl %>?gv=true" title="Book a virtual coffee with Joakim Jaksen" loading="lazy"></iframe>
+            <iframe src="<%= coffeeUrl %>?theme=light&amp;layout=month_view" title="Book a virtual coffee with Joakim Jaksen" loading="lazy"></iframe>
           </div>
-          <p class="jj-formnote">Booking runs through Google Calendar. You get an invite with a Google Meet link right away. Cannot see the calendar? <a href="<%= coffeeUrl %>" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+          <p class="jj-formnote">Pick a time and I will confirm it personally, usually within a day. You then get an invite with a Google Meet link. Cannot see the calendar? <a href="<%= coffeeUrl %>" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
         <% } else { %>
           <p class="jj-coffee-soon">The calendar opens shortly. Until then, write to <a href="mailto:hej@joakimjaksen.se?subject=Virtual%20coffee">hej@joakimjaksen.se</a> and suggest a time.</p>
         <% } %>

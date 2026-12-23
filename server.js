@@ -635,7 +635,7 @@ app.use(helmet({
       fontSrc:      ["'self'", 'data:'],
       connectSrc:   ["'self'", 'https://api.stripe.com', 'https://challenges.cloudflare.com'],
       // YouTube för videogenomgångar, Turnstile för CAPTCHA, Stripe för checkout-redirect
-      frameSrc:     ['https://calendar.google.com', 'https://www.youtube.com', 'https://www.youtube-nocookie.com', 'https://challenges.cloudflare.com', 'https://js.stripe.com', 'https://hooks.stripe.com'],
+      frameSrc:     ['https://cal.com', 'https://app.cal.com', 'https://www.youtube.com', 'https://www.youtube-nocookie.com', 'https://challenges.cloudflare.com', 'https://js.stripe.com', 'https://hooks.stripe.com'],
       mediaSrc:     ["'self'", 'https:', 'blob:'], // för pro-tier audio-uppladdning preview
       objectSrc:    ["'none'"], // blocka <object>, <embed>, <applet>
       baseUri:      ["'self'"],
@@ -1280,12 +1280,12 @@ app.get('/', (req, res) => {
   });
 });
 
-// ── Virtual coffee: bokning via inbäddad Google Kalender-bokningssida ───────
-// COFFEE_BOOKING_URL = bokningssidans adress (calendar.google.com/calendar/appointments/schedules/...).
-// Inte hemlig. Saknas den visas en mejlruta i stället.
-const COFFEE_BOOKING_URL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ06eYyqPjxlHejNcq4YpOq4LPHm82zy4oTOLe_6hkGq4k99vy_Lrbc4BjgWkA-drtOQe6nxXjH4';
+// ── Virtual coffee: bokning via inbäddad Cal.com-sida (cal.com/joakimjaksen/coffee) ──
+// Mötestypen kräver Joakims bekräftelse innan bokningen gäller. Inte hemlig adress.
+// Saknas den visas en mejlruta i stället.
+const COFFEE_BOOKING_URL = 'https://cal.com/joakimjaksen/coffee';
 app.get('/coffee', (req, res) => {
-  const ok = /^https:\/\/calendar\.google\.com\/calendar\/appointments\/schedules\/[A-Za-z0-9_-]+$/.test(COFFEE_BOOKING_URL);
+  const ok = /^https:\/\/cal\.com\/[a-z0-9-]+\/[a-z0-9-]+$/.test(COFFEE_BOOKING_URL);
   res.render('coffee', { coffeeUrl: ok ? COFFEE_BOOKING_URL : null });
 });
 app.get(['/kaffe', '/fika'], (req, res) => res.redirect(301, '/coffee'));
