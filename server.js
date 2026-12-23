@@ -635,7 +635,7 @@ app.use(helmet({
       fontSrc:      ["'self'", 'data:'],
       connectSrc:   ["'self'", 'https://api.stripe.com', 'https://challenges.cloudflare.com'],
       // YouTube för videogenomgångar, Turnstile för CAPTCHA, Stripe för checkout-redirect
-      frameSrc:     ['https://www.youtube.com', 'https://www.youtube-nocookie.com', 'https://challenges.cloudflare.com', 'https://js.stripe.com', 'https://hooks.stripe.com'],
+      frameSrc:     ['https://calendar.google.com', 'https://www.youtube.com', 'https://www.youtube-nocookie.com', 'https://challenges.cloudflare.com', 'https://js.stripe.com', 'https://hooks.stripe.com'],
       mediaSrc:     ["'self'", 'https:', 'blob:'], // för pro-tier audio-uppladdning preview
       objectSrc:    ["'none'"], // blocka <object>, <embed>, <applet>
       baseUri:      ["'self'"],
@@ -681,6 +681,7 @@ app.get('/sitemap.xml', (req, res) => {
   const urls = [
     { loc: 'https://joakimjaksen.se/',                  changefreq: 'weekly',  priority: '1.0', images: ['https://joakimjaksen.se/joakim-jaksen-saljcoach.jpg'] },
     { loc: 'https://joakimjaksen.se/ai-start',          changefreq: 'monthly', priority: '0.9', images: ['https://joakimjaksen.se/joakim-jaksen-portratt-1000.webp'] },
+    { loc: 'https://joakimjaksen.se/coffee',            changefreq: 'monthly', priority: '0.6', images: ['https://joakimjaksen.se/joakim-jaksen-coffee.webp'] },
     { loc: 'https://joakimjaksen.se/foretag',           changefreq: 'monthly', priority: '0.9', images: ['https://joakimjaksen.se/joakim-jaksen-foretag.jpg', 'https://joakimjaksen.se/joakim-jaksen-foretagsutbildning.jpg'] },
     { loc: 'https://joakimjaksen.se/priser',            changefreq: 'monthly', priority: '0.9' },
     { loc: 'https://joakimjaksen.se/video',             changefreq: 'monthly', priority: '0.7', video: true },
@@ -1278,6 +1279,16 @@ app.get('/', (req, res) => {
     valdTyp: req.query.typ === 'kop' ? 'kop' : 'mote',
   });
 });
+
+// ── Virtual coffee: bokning via inbäddad Google Kalender-bokningssida ───────
+// COFFEE_BOOKING_URL = bokningssidans adress (calendar.google.com/calendar/appointments/schedules/...).
+// Inte hemlig. Saknas den visas en mejlruta i stället.
+const COFFEE_BOOKING_URL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ06eYyqPjxlHejNcq4YpOq4LPHm82zy4oTOLe_6hkGq4k99vy_Lrbc4BjgWkA-drtOQe6nxXjH4';
+app.get('/coffee', (req, res) => {
+  const ok = /^https:\/\/calendar\.google\.com\/calendar\/appointments\/schedules\/[A-Za-z0-9_-]+$/.test(COFFEE_BOOKING_URL);
+  res.render('coffee', { coffeeUrl: ok ? COFFEE_BOOKING_URL : null });
+});
+app.get(['/kaffe', '/fika'], (req, res) => res.redirect(301, '/coffee'));
 
 // ── Landningssida för AI-start ───────────────────────────────────────────────
 app.get('/ai-start', (req, res) => {

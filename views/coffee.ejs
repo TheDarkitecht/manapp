@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual Coffee with Joakim Jaksen | Sales, entrepreneurship and AI</title>
+  <meta name="description" content="Book a 30 minute virtual coffee with Joakim Jaksen. An informal conversation about sales, entrepreneurship, AI and everything in between." />
+  <meta property="og:type"        content="website" />
+  <meta property="og:url"         content="https://joakimjaksen.se/coffee" />
+  <meta property="og:title"       content="Virtual Coffee with Joakim Jaksen" />
+  <meta property="og:description" content="30 minutes on Google Meet. Sales, entrepreneurship, AI and everything in between. Bring your coffee, I'll bring mine." />
+  <meta property="og:image"       content="https://joakimjaksen.se/og-image.png" />
+  <meta name="twitter:card"        content="summary_large_image" />
+  <link rel="canonical" href="https://joakimjaksen.se/coffee" />
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/jj.css?v=<%= assetVersion %>" />
+</head>
+<body class="jj">
+  <a href="#book" class="jj-skip">Skip to booking</a>
+  <%- include('partials/jj-header', { h: '/' }) %>
+
+  <main id="innehall">
+    <section class="jj-x-hero jj-coffee-hero">
+      <div class="jj-wrap">
+        <div class="jj-x-grid">
+          <div class="jj-x-text">
+            <p class="jj-x-kicker">Virtual coffee <i>/</i> 30 min <i>/</i> Google Meet</p>
+            <h1 class="jj-x-h1"><b>Grab a coffee.</b> <b class="jj-x-red">Let's talk.</b></h1>
+            <p class="jj-x-lead">An informal conversation about sales, entrepreneurship, AI and everything in between. Always interested in exchanging experiences, exploring new perspectives and meeting ambitious people from around the world.</p>
+            <p class="jj-x-lead jj-coffee-sign">Bring your coffee, I'll bring mine. ☕</p>
+            <div class="jj-ctas">
+              <a href="#book" class="jj-btn jj-btn-red">Pick a time <span class="jj-arrow" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <figure class="jj-x-photo">
+            <img src="/joakim-jaksen-coffee.webp" alt="Joakim Jaksen smiling, in a grey suit" width="1000" height="1250" fetchpriority="high" />
+            <figcaption>Joakim Jaksen<small>Sales, entrepreneurship and AI</small></figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="jj-x-stats">
+        <div class="jj-wrap jj-x-stats-row">
+          <div><strong>30</strong><span>minutes on Google Meet, link in your invite</span></div>
+          <div><strong>3</strong><span>afternoons a week, Tue to Thu 15 to 19 Stockholm time</span></div>
+          <div><strong>20+</strong><span>years in sales, as seller, manager and owner</span></div>
+          <div><strong>0 kr</strong><span>No pitch. Just a good conversation</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="jj-sec jj-coffee-book" id="book">
+      <div class="jj-wrap">
+        <p class="jj-eyebrow">Book directly</p>
+        <h2 class="jj-h2">Choose a time that suits you.</h2>
+        <% if (coffeeUrl) { %>
+          <div class="jj-coffee-frame">
+            <iframe src="<%= coffeeUrl %>?gv=true" title="Book a virtual coffee with Joakim Jaksen" loading="lazy"></iframe>
+          </div>
+          <p class="jj-formnote">Booking runs through Google Calendar. You get an invite with a Google Meet link right away. Cannot see the calendar? <a href="<%= coffeeUrl %>" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+        <% } else { %>
+          <p class="jj-coffee-soon">The calendar opens shortly. Until then, write to <a href="mailto:hej@joakimjaksen.se?subject=Virtual%20coffee">hej@joakimjaksen.se</a> and suggest a time.</p>
+        <% } %>
+      </div>
+    </section>
+  </main>
+
+  <%- include('partials/jj-footer', { h: '/' }) %>
+</body>
+</html>
